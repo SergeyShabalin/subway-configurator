@@ -130,6 +130,17 @@ export interface GraphTransfer {
   style?: string
 }
 
+/** Река, озеро или залив: сглаженная кривая по опорным точкам. Цвет воды берётся из темы. */
+export interface River {
+  id: string
+  name: string
+  points: Array<Point>
+  /** Толщина линии в координатах сцены */
+  width: number
+  /** Замкнутая заливка (озеро, залив) вместо линии */
+  isClosed: boolean
+}
+
 /** Стиль подписей станций. Хранятся только заданные поля, остальное берётся из темы. */
 export interface LabelStyle {
   fontSize?: number
@@ -178,6 +189,7 @@ export interface GraphData {
   segments: Array<GraphSegment>
   visualToStations: Record<string, Array<string>>
   visualTransfers: Array<GraphTransfer>
+  rivers?: Array<River>
   styles?: MapStyles
 }
 

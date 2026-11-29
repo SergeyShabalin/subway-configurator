@@ -1,5 +1,6 @@
 import {
   linesRepo,
+  riversRepo,
   segmentsRepo,
   stationsRepo,
   visualsRepo,
@@ -11,15 +12,17 @@ import type { GraphData } from '@/types/metro'
 
 export const graphService = {
   async getGraph(): Promise<GraphData> {
-    const [lines, stations, visuals, links, segments, transfers, stylesRecord] = await Promise.all([
-      linesRepo.getAll(),
-      stationsRepo.getAll(),
-      visualsRepo.getAll(),
-      visualStationLinksRepo.getAll(),
-      segmentsRepo.getAll(),
-      visualTransfersRepo.getAll(),
-      settingsRepo.getStyles(),
-    ])
+    const [lines, stations, visuals, links, segments, transfers, rivers, stylesRecord] =
+      await Promise.all([
+        linesRepo.getAll(),
+        stationsRepo.getAll(),
+        visualsRepo.getAll(),
+        visualStationLinksRepo.getAll(),
+        segmentsRepo.getAll(),
+        visualTransfersRepo.getAll(),
+        riversRepo.getAll(),
+        settingsRepo.getStyles(),
+      ])
 
     const visualToStations: Record<string, Array<string>> = {}
     for (const link of links) {
@@ -76,6 +79,9 @@ export const graphService = {
         timeMinutes: t.time_minutes,
         style: t.style,
       })),
+      rivers,
+      // Отдаём запись целиком: новые секции стилей не требуют правок здесь,
+      // лишние поля (например, id) отсекает sanitizeStyles в mapGraph.
       styles: stylesRecord,
     }
   },

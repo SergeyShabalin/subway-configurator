@@ -283,7 +283,8 @@
     "settings": "Settings",
     "close": "Close panel",
     "unavailable": "The \"{tab}\" tab is not available yet",
-    "tools": "Tools"
+    "tools": "Tools",
+    "rivers": "Rivers"
   },
   "Sidebar": { "close": "Close panel" },
   "Dropdown": {
@@ -350,5 +351,18 @@
   },
   "SortableList": {
     "dragHandle": "Drag to reorder"
+  },
+  "RiversPanel": {
+    "description": "Pick a river or create a new one, turn on drawing mode and click the map to place points. Drag a point to move it, double-click to delete it, click the river to add a point. Esc leaves the mode.",
+    "riverLabel": "River",
+    "riverPlaceholder": "Select a river",
+    "riverUnnamed": "River {index}",
+    "newRiver": "New river",
+    "nameLabel": "Name",
+    "widthLabel": "Width: {value}",
+    "closedLabel": "Lake or bay",
+    "drawLabel": "Drawing mode",
+    "undoPoint": "Remove last point",
+    "deleteRiver": "Delete river"
   }
 }

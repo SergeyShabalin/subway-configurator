@@ -2,6 +2,7 @@ import type { StateCreator } from 'zustand'
 import type { GraphSlice } from './slices/graphSlice'
 import type { LayoutSlice } from './slices/layoutSlice'
 import type { LoaderSlice } from './slices/loaderSlice'
+import type { RiversSlice } from './slices/riversSlice'
 import type { RouteSlice } from './slices/routeSlice'
 import type { SettingsSlice } from './slices/settingsSlice'
 import type { StyleSlice } from './slices/styleSlice'
@@ -16,6 +17,7 @@ import type { UiSlice } from './slices/uiSlice'
 export type MetroStore = GraphSlice &
   LayoutSlice &
   LoaderSlice &
+  RiversSlice &
   RouteSlice &
   SettingsSlice &
   StyleSlice &

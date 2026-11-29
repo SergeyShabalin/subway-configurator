@@ -1,4 +1,3 @@
-// MetroMapLayer/MetroMapLayer.tsx
 'use client'
 
 import { useTransferDrop } from '@/components/canvas/MetroCanvas/MetroMapLayer/MetroStations/TransferDrop/hooks/useTransferDrop'
@@ -14,6 +13,8 @@ import { MetroLabels } from './MetroLabels/MetroLabels'
 import { MetroLineBadges } from './MetroLineBadges/MetroLineBadges'
 import { useLineBadgeMove } from './MetroLineBadges/hooks/useLineBadgeMove'
 import { MetroLines } from './MetroLines/MetroLines'
+import { MetroRivers } from './MetroRivers/MetroRivers'
+import { RiverEditor } from './MetroRivers/RiverEditor'
 import { MetroStations } from './MetroStations/MetroStations'
 
 interface MetroMapLayerProps {
@@ -21,7 +22,11 @@ interface MetroMapLayerProps {
   onTransferDrop: (draft: TransferDraft) => void
 }
 
-/** Содержимое слоя карты. Imperative-ссылки на узлы нужны только ему. */
+/**
+ * Содержимое слоя карты. Imperative-ссылки на узлы нужны только ему.
+ * Реки и их редактор лежат в этом же слое: `useStageZoom` управляет графом попаданий
+ * только первого слоя сцены.
+ */
 export const MetroMapLayer = memo(({ selection, onTransferDrop }: MetroMapLayerProps) => {
   const lineRef = useRef<Record<string, Konva.Line>>({})
   const textRef = useRef<Record<string, Konva.Text>>({})
@@ -41,6 +46,7 @@ export const MetroMapLayer = memo(({ selection, onTransferDrop }: MetroMapLayerP
 
   return (
     <Layer>
+      <MetroRivers />
       <MetroLines visuals={visuals} lineRef={lineRef} onSegmentClick={selection.segment.select} />
       <MetroTransfers visuals={visuals} onTransferClick={selection.transfer.select} />
       <MetroStations
@@ -51,6 +57,7 @@ export const MetroMapLayer = memo(({ selection, onTransferDrop }: MetroMapLayerP
       />
       <MetroLineBadges onBadgeMove={handleBadgeMove} />
       <MetroLabels stationNames={stationNames} textRef={textRef} onLabelMove={handleLabelMove} />
+      <RiverEditor />
     </Layer>
   )
 })
