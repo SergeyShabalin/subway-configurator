@@ -1,8 +1,10 @@
+import { sanitizeRivers } from '@/src/lib/rivers/sanitizeRivers'
 import { sanitizeStyles } from '@/src/lib/styles/sanitizeStyles'
 import type {
   GraphData,
   Line,
   MapStyles,
+  River,
   Segment,
   Station,
   VisualStation,
@@ -20,6 +22,7 @@ export interface MappedGraph {
   visuals: Record<string, VisualStation>
   visualToStations: Record<string, Array<string>>
   visualTransfers: Array<VisualTransfer>
+  rivers: Array<River>
   styles: MapStyles
 }
 
@@ -81,6 +84,7 @@ export const mapGraph = (data: GraphData): MappedGraph => {
     visuals,
     visualToStations: data.visualToStations,
     visualTransfers,
+    rivers: sanitizeRivers(data.rivers),
     styles: sanitizeStyles(data.styles),
   }
 }

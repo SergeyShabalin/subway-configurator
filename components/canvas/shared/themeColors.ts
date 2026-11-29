@@ -17,6 +17,11 @@ export const CANVAS_STATION_FILL = {
   [THEME_VALUE.LIGHT]: LIGHT_BACKGROUND,
 } as const
 
+export const CANVAS_WATER_COLOR = {
+  [THEME_VALUE.DARK]: '#14304d',
+  [THEME_VALUE.LIGHT]: '#b9d4ee',
+} as const
+
 export const CANVAS_LABEL_FILL = {
   [THEME_VALUE.DARK]: '#e2e8f0',
   [THEME_VALUE.LIGHT]: '#1f2430',

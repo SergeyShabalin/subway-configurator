@@ -1,7 +1,7 @@
 export class IndexedDB {
   private db: IDBDatabase | null = null
   private readonly DB_NAME = 'MetroDB'
-  private readonly VERSION = 4
+  private readonly VERSION = 5
   private isInitialized = false
 
   async open(): Promise<IDBDatabase> {
@@ -74,6 +74,11 @@ export class IndexedDB {
     // Settings (стили карты и прочие пользовательские настройки)
     if (!db.objectStoreNames.contains('settings')) {
       db.createObjectStore('settings', { keyPath: 'id' })
+    }
+
+    // Rivers (реки, озёра и заливы)
+    if (!db.objectStoreNames.contains('rivers')) {
+      db.createObjectStore('rivers', { keyPath: 'id' })
     }
   }
 
