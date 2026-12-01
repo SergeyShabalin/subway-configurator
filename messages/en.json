@@ -284,7 +284,7 @@
     "close": "Close panel",
     "unavailable": "The \"{tab}\" tab is not available yet",
     "tools": "Tools",
-    "rivers": "Rivers"
+    "objects": "Objects"
   },
   "Sidebar": { "close": "Close panel" },
   "Dropdown": {
@@ -352,17 +352,26 @@
   "SortableList": {
     "dragHandle": "Drag to reorder"
   },
-  "RiversPanel": {
-    "description": "Pick a river or create a new one, turn on drawing mode and click the map to place points. Drag a point to move it, double-click to delete it, click the river to add a point. Esc leaves the mode.",
+  "ObjectsPanel": {
+    "tabRiver": "Rivers",
+    "tabPark": "Parks",
+    "riverDescription": "Create a river or pick an existing one, turn on drawing mode and click the map to place points. Drag a point to move it, double-click to delete it, click the river to add a point. Esc leaves the mode. The name is shown on the map as a label; you can drag it while moving elements is enabled.",
+    "parkDescription": "Create a park or pick an existing one, turn on drawing mode and click the map to outline it. The outline closes once there are at least three points. Drag a point to move it, double-click to delete it, click the border to add a point. Esc leaves the mode. The name is shown on the map as a label; you can drag it while moving elements is enabled.",
     "riverLabel": "River",
+    "parkLabel": "Park",
     "riverPlaceholder": "Select a river",
+    "parkPlaceholder": "Select a park",
     "riverUnnamed": "River {index}",
+    "parkUnnamed": "Park {index}",
     "newRiver": "New river",
-    "nameLabel": "Name",
+    "newPark": "New park",
+    "nameLabel": "Name (label on the map)",
     "widthLabel": "Width: {value}",
     "closedLabel": "Lake or bay",
     "drawLabel": "Drawing mode",
     "undoPoint": "Remove last point",
-    "deleteRiver": "Delete river"
+    "resetLabel": "Reset label position",
+    "deleteRiver": "Delete river",
+    "deletePark": "Delete park"
   }
 }

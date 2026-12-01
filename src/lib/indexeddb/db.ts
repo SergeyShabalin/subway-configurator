@@ -1,7 +1,7 @@
 export class IndexedDB {
   private db: IDBDatabase | null = null
   private readonly DB_NAME = 'MetroDB'
-  private readonly VERSION = 5
+  private readonly VERSION = 6
   private isInitialized = false
 
   async open(): Promise<IDBDatabase> {
@@ -13,8 +13,9 @@ export class IndexedDB {
       const request = indexedDB.open(this.DB_NAME, this.VERSION)
 
       request.onupgradeneeded = (event) => {
-        const db = (event.target as IDBOpenDBRequest).result
-        this.createStores(db)
+        const target = event.target as IDBOpenDBRequest
+        this.createStores(target.result)
+        if (target.transaction) this.migrateRiversToObjects(target.result, target.transaction)
       }
 
       request.onsuccess = (event) => {
@@ -76,9 +77,22 @@ export class IndexedDB {
       db.createObjectStore('settings', { keyPath: 'id' })
     }
 
-    // Rivers (реки, озёра и заливы)
-    if (!db.objectStoreNames.contains('rivers')) {
-      db.createObjectStore('rivers', { keyPath: 'id' })
+    // Objects (реки, озёра, заливы и парки)
+    if (!db.objectStoreNames.contains('objects')) {
+      db.createObjectStore('objects', { keyPath: 'id' })
+    }
+  }
+
+  /** Версия 5 хранила только реки в store `rivers`: переносим их в `objects` и удаляем старый store. */
+  private migrateRiversToObjects(db: IDBDatabase, transaction: IDBTransaction) {
+    if (!db.objectStoreNames.contains('rivers')) return
+
+    const objects = transaction.objectStore('objects')
+    const request = transaction.objectStore('rivers').getAll()
+
+    request.onsuccess = () => {
+      for (const river of request.result) objects.put({ ...river, kind: 'river' })
+      db.deleteObjectStore('rivers')
     }
   }
 

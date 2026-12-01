@@ -7,7 +7,7 @@ import { stationsRepo } from '@/src/lib/indexeddb/repositories/stations.reposito
 import { visualStationLinksRepo } from '@/src/lib/indexeddb/repositories/visual-station-links.repository'
 import { visualTransfersRepo } from '@/src/lib/indexeddb/repositories/visual-transfers.repository'
 import { useMetroStore } from '@/store'
-import type { LineBadgeOffsets, LineType, MapStyles, River } from '@/types/metro'
+import type { LineBadgeOffsets, LineType, MapObject, MapStyles } from '@/types/metro'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import styles from './DownloadJson.module.css'
@@ -140,9 +140,9 @@ const buildVisualTransfers = (transfers: Array<TransferRecord>) =>
     return acc
   }, {})
 
-const buildRivers = (rivers: Array<River>) =>
-  rivers.reduce<Record<string, River>>((acc, river) => {
-    acc[river.id] = river
+const buildObjects = (objects: Array<MapObject>) =>
+  objects.reduce<Record<string, MapObject>>((acc, object) => {
+    acc[object.id] = object
     return acc
   }, {})
 
@@ -156,7 +156,7 @@ const buildMetroData = (
   segments: Array<SegmentRecord>,
   transfers: Array<TransferRecord>,
   visuals: Array<VisualRecord>,
-  rivers: Array<River>,
+  objects: Array<MapObject>,
   mapStyles: MapStyles
 ) => ({
   lines: buildLines(lines),
@@ -171,7 +171,7 @@ const buildMetroData = (
     visualToLogical: buildVisualToLogical(visuals, links),
     visualTransfers: buildVisualTransfers(transfers),
   },
-  ...(rivers.length > 0 ? { rivers: buildRivers(rivers) } : {}),
+  ...(objects.length > 0 ? { objects: buildObjects(objects) } : {}),
   ...(hasStyles(mapStyles) ? { styles: mapStyles } : {}),
 })
 
@@ -197,7 +197,7 @@ export const DownloadJson = () => {
   const [loading, setLoading] = useState(false)
   const [status, setStatus] = useState<Status | null>(null)
   const visuals = useMetroStore((state) => state.visuals)
-  const rivers = useMetroStore((state) => state.rivers)
+  const objects = useMetroStore((state) => state.objects)
   const mapStyles = useMetroStore((state) => state.styles)
 
   const handleDownload = async () => {
@@ -222,7 +222,7 @@ export const DownloadJson = () => {
         segments as Array<SegmentRecord>,
         transfers as Array<TransferRecord>,
         Object.values(visuals) as Array<VisualRecord>,
-        rivers,
+        objects,
         mapStyles
       )
       const size = triggerDownload(metroData)

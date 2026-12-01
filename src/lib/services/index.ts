@@ -1,6 +1,6 @@
 export { graphService } from './graph.service'
 export { linesService } from './lines.service'
-export { riversService } from './rivers.service'
+export { objectsService } from './objects.service'
 export { segmentsService } from './segments.service'
 export { stationsService } from './stations.service'
 export { transfersService } from './transfers.service'

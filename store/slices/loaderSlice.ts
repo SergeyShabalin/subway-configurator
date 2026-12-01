@@ -3,7 +3,7 @@ import { mapGraph } from '../mappers/mapGraph'
 import type { SliceCreator } from '../types'
 import type { GraphSlice } from './graphSlice'
 import type { LayoutSlice } from './layoutSlice'
-import type { RiversSlice } from './riversSlice'
+import type { ObjectsSlice } from './objectsSlice'
 import type { StyleSlice } from './styleSlice'
 
 /** Источник данных графа. Стор зависит от интерфейса, а не от конкретного сервиса. */
@@ -16,7 +16,7 @@ export interface GraphSource {
  *
  * Назначение:
  *   Запрос к источнику, преобразование ответа через `mapGraph`, раздача данных
- *   по `graphSlice`, `layoutSlice`, `riversSlice` и `styleSlice`, учёт `isLoading` и `error`.
+ *   по `graphSlice`, `layoutSlice`, `objectsSlice` и `styleSlice`, учёт `isLoading` и `error`.
  *
  * Хранить здесь:
  *   - статус загрузки (`isLoading`) и текст ошибки (`error`)
@@ -32,7 +32,7 @@ export interface GraphSource {
  *   - Частичная перезагрузка (только линии): добавить отдельное действие рядом с `loadData`.
  *
  * Зависимости: `GraphSlice` (`setGraph`), `LayoutSlice` (`setVisuals`),
- * `RiversSlice` (`setRivers`), `StyleSlice` (`setStyles`).
+ * `ObjectsSlice` (`setObjects`), `StyleSlice` (`setStyles`).
  * Источник данных внедряется параметром фабрики, в тестах подставляется мок.
  *
  * Компонентам, которым нужно только запустить перезагрузку, подходит `useGraphActions`:
@@ -48,7 +48,7 @@ export interface LoaderSlice {
 export const createLoaderSlice =
   (
     source: GraphSource
-  ): SliceCreator<LoaderSlice, GraphSlice & LayoutSlice & RiversSlice & StyleSlice> =>
+  ): SliceCreator<LoaderSlice, GraphSlice & LayoutSlice & ObjectsSlice & StyleSlice> =>
   (set, get) => ({
     isLoading: false,
     error: null,
@@ -57,11 +57,11 @@ export const createLoaderSlice =
       set({ isLoading: true, error: null })
 
       try {
-        const { visuals, styles, rivers, ...graph } = mapGraph(await source.getGraph())
+        const { visuals, styles, objects, ...graph } = mapGraph(await source.getGraph())
 
         get().setGraph(graph)
         get().setVisuals(visuals)
-        get().setRivers(rivers)
+        get().setObjects(objects)
         get().setStyles(styles)
         set({ isLoading: false })
       } catch (error) {

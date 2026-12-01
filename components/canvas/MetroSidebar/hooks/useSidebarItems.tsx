@@ -1,12 +1,12 @@
 import { RoutePanel, ToolsPanel } from '@/components/canvas/features'
 import { BranchesPanel } from '@/components/canvas/features/BranchesPanel/BranchesPanel'
-import { RiversPanel } from '@/components/canvas/features/RiversPanel/RiversPanel'
+import { ObjectsPanel } from '@/components/canvas/features/ObjectsPanel/ObjectsPanel'
 import { SettingsPanel } from '@/components/canvas/features/SettingsPanel/SettingsPanel'
 import { StylesPanel } from '@/components/canvas/features/StylesPanel/StylesPanel'
 import {
   LayersIcon,
+  ObjectsIcon,
   PaletteIcon,
-  RiverIcon,
   RouteIcon,
   SettingsIcon,
   UploadIcon,
@@ -40,10 +40,10 @@ export const useSidebarItems = (): Array<SidebarItem> => {
       content: <StylesPanel />,
     },
     {
-      id: 'rivers',
-      label: t('rivers'),
-      icon: <RiverIcon className={styles.icon} />,
-      content: <RiversPanel />,
+      id: 'objects',
+      label: t('objects'),
+      icon: <ObjectsIcon className={styles.icon} />,
+      content: <ObjectsPanel />,
     },
     {
       id: 'tools',

@@ -25,8 +25,8 @@ const preventNativeContextMenu = (e: Konva.KonvaEventObject<PointerEvent>) => {
 export const MetroCanvas = () => {
   const hasStations = useMetroStore((state) => Object.keys(state.visuals).length > 0)
   const hasLines = useMetroStore((state) => state.lines.length > 0)
-  // Во время рисования реки модалка создания элемента не открывается
-  const isRiverDrawing = useMetroStore((state) => state.isRiverDrawing)
+  // Во время рисования объекта модалка создания элемента не открывается
+  const isObjectDrawing = useMetroStore((state) => state.isObjectDrawing)
 
   const { isLoaded, isInitializing, reloadData } = useMetroCanvas()
   const isBusy = !isLoaded || isInitializing
@@ -44,7 +44,7 @@ export const MetroCanvas = () => {
   const { width, height, stageRef, stageHandlers } = useCanvasViewport({
     isLoaded,
     isBusy,
-    onLongPress: isRiverDrawing ? ignoreLongPress : handleLongPress,
+    onLongPress: isObjectDrawing ? ignoreLongPress : handleLongPress,
   })
 
   const setStageRefs = (stage: Konva.Stage | null) => {
@@ -60,7 +60,7 @@ export const MetroCanvas = () => {
         ref={setStageRefs}
         width={width}
         height={height}
-        onContextMenu={isRiverDrawing ? preventNativeContextMenu : handleContextMenu}
+        onContextMenu={isObjectDrawing ? preventNativeContextMenu : handleContextMenu}
         draggable
         {...stageHandlers}
       >
