@@ -130,15 +130,22 @@ export interface GraphTransfer {
   style?: string
 }
 
-/** Река, озеро или залив: сглаженная кривая по опорным точкам. Цвет воды берётся из темы. */
-export interface River {
+/** Вид объекта карты: река (линия, при замыкании озеро или залив) или парк (всегда заливка). */
+export type MapObjectKind = 'river' | 'park'
+
+/** Объект карты: сглаженная кривая по опорным точкам. Цвет берётся из темы по виду объекта. */
+export interface MapObject {
   id: string
+  kind: MapObjectKind
+  /** Название; показывается подписью на карте, если не пустое */
   name: string
   points: Array<Point>
-  /** Толщина линии в координатах сцены */
+  /** Толщина линии (у парка и озера — контура) в координатах сцены */
   width: number
-  /** Замкнутая заливка (озеро, залив) вместо линии */
+  /** Замкнутая заливка. У парка всегда true. */
   isClosed: boolean
+  /** Смещение подписи от центра объекта. Нет поля: подпись в центре. */
+  labelOffset?: Point
 }
 
 /** Стиль подписей станций. Хранятся только заданные поля, остальное берётся из темы. */
@@ -189,7 +196,7 @@ export interface GraphData {
   segments: Array<GraphSegment>
   visualToStations: Record<string, Array<string>>
   visualTransfers: Array<GraphTransfer>
-  rivers?: Array<River>
+  objects?: Array<MapObject>
   styles?: MapStyles
 }
 

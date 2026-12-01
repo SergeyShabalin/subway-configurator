@@ -1,5 +1,5 @@
 export { LinesRepository, linesRepo } from './lines.repository'
-export { RiversRepository, riversRepo } from './rivers.repository'
+export { ObjectsRepository, objectsRepo } from './objects.repository'
 export { SegmentsRepository, segmentsRepo } from './segments.repository'
 export { StationsRepository, stationsRepo } from './stations.repository'
 export {

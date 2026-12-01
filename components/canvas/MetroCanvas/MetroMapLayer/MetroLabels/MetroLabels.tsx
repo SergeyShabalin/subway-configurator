@@ -1,70 +1,28 @@
 'use client'
 
-import { CANVAS_DIMMED_COLOR } from '@/components/canvas/shared/dimmedColors'
 import { LABEL_FONT_FAMILY } from '@/components/canvas/shared/labelFont'
 import { useRoute } from '@/components/canvas/shared/routing/useRoute'
-import {
-  CANVAS_LABEL_FILL,
-  CANVAS_LABEL_FONT_STYLE,
-  CANVAS_LABEL_HOVER_FILL,
-  CANVAS_LABEL_STROKE,
-} from '@/components/canvas/shared/themeColors'
-import { useTheme } from '@/context/theme-context'
+import { useLabelFontReady } from '@/components/canvas/shared/useLabelFontReady'
+import { useLabelTextStyle } from '@/components/canvas/shared/useLabelTextStyle'
 import { useMetroStore } from '@/store'
 import type Konva from 'konva'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Text } from 'react-konva'
 
-import { THEME_VALUE } from '@/components/ui/ThemeToggle/const'
 import { useMetroLabels } from './hooks/useMetroLabels'
 import type { MetroLabelsProps } from './types'
 
-const LABEL_FONT_SIZE = 14
-const LABEL_WIDTH = 60
-
-const useLabelFontReady = (): boolean => {
-  const [isReady, setIsReady] = useState(false)
-
-  useEffect(() => {
-    let isCancelled = false
-    Promise.all([
-      document.fonts.load(`400 ${LABEL_FONT_SIZE}px ${LABEL_FONT_FAMILY}`, 'Аa'),
-      document.fonts.load(`700 ${LABEL_FONT_SIZE}px ${LABEL_FONT_FAMILY}`, 'Аa'),
-    ])
-      .catch(() => undefined)
-      .finally(() => {
-        if (!isCancelled) setIsReady(true)
-      })
-    return () => {
-      isCancelled = true
-    }
-  }, [])
-
-  return isReady
-}
-
 export const MetroLabels = ({ stationNames, textRef, onLabelMove }: MetroLabelsProps) => {
-  const { theme } = useTheme()
   const visuals = useMetroStore((state) => state.visuals)
-  const customStyle = useMetroStore((state) => state.styles.labels)
   const isDragEnabled = useMetroStore((state) => state.isDragEnabled)
   const routeVisualIds = useRoute()?.visualIds
 
   const isFontReady = useLabelFontReady()
+  const { fontSize, labelWidth, fontStyle, fill, hoverFill, stroke, dimmedColor } =
+    useLabelTextStyle()
   const { labelData } = useMetroLabels(visuals, stationNames)
 
   const [hoveredLabelId, setHoveredLabelId] = useState<string | null>(null)
-
-  const fontSize = customStyle?.fontSize ?? LABEL_FONT_SIZE
-  const labelWidth = (LABEL_WIDTH * fontSize) / LABEL_FONT_SIZE
-  const isBold = customStyle?.bold ?? CANVAS_LABEL_FONT_STYLE[theme] === 'bold'
-  const labelFontStyle =
-    [customStyle?.italic && 'italic', isBold && 'bold'].filter(Boolean).join(' ') || 'normal'
-  const customColor = theme === THEME_VALUE.DARK ? customStyle?.colorDark : customStyle?.colorLight
-  const labelFill = customColor ?? CANVAS_LABEL_FILL[theme]
-  const labelHoverFill = CANVAS_LABEL_HOVER_FILL[theme]
-  const labelStroke = CANVAS_LABEL_STROKE[theme]
-  const dimmedColor = CANVAS_DIMMED_COLOR[theme]
 
   const handleMouseEnter = useCallback((e: Konva.KonvaEventObject<MouseEvent>, id: string) => {
     const stage = e.target.getStage()
@@ -93,9 +51,8 @@ export const MetroLabels = ({ stationNames, textRef, onLabelMove }: MetroLabelsP
         const isHovered = isDragEnabled && hoveredLabelId === label.id
         const isDimmed = routeVisualIds ? !routeVisualIds.has(label.id) : false
 
-        const currentFill =
-          isHovered && !isDimmed ? labelHoverFill : isDimmed ? dimmedColor : labelFill
-        const currentStroke = isDimmed && !isHovered ? 'transparent' : labelStroke
+        const currentFill = isHovered && !isDimmed ? hoverFill : isDimmed ? dimmedColor : fill
+        const currentStroke = isDimmed && !isHovered ? 'transparent' : stroke
 
         const interactiveProps =
           isDimmed || !isDragEnabled
@@ -123,7 +80,7 @@ export const MetroLabels = ({ stationNames, textRef, onLabelMove }: MetroLabelsP
             text={label.text}
             fontSize={fontSize}
             fontFamily={LABEL_FONT_FAMILY}
-            fontStyle={labelFontStyle}
+            fontStyle={fontStyle}
             fill={currentFill}
             align="center"
             verticalAlign="middle"

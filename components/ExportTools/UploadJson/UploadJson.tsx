@@ -2,14 +2,14 @@
 
 import { Input } from '@/components/ui/Input/Input'
 import { linesRepo } from '@/src/lib/indexeddb/repositories/lines.repository'
-import { riversRepo } from '@/src/lib/indexeddb/repositories/rivers.repository'
+import { objectsRepo } from '@/src/lib/indexeddb/repositories/objects.repository'
 import { segmentsRepo } from '@/src/lib/indexeddb/repositories/segments.repository'
 import { settingsRepo } from '@/src/lib/indexeddb/repositories/settings.repository'
 import { stationsRepo } from '@/src/lib/indexeddb/repositories/stations.repository'
 import { visualStationLinksRepo } from '@/src/lib/indexeddb/repositories/visual-station-links.repository'
 import { visualTransfersRepo } from '@/src/lib/indexeddb/repositories/visual-transfers.repository'
 import { visualsRepo } from '@/src/lib/indexeddb/repositories/visuals.repository'
-import { sanitizeRivers } from '@/src/lib/rivers/sanitizeRivers'
+import { sanitizeObjects } from '@/src/lib/objects/sanitizeObjects'
 import { sanitizeStyles } from '@/src/lib/styles/sanitizeStyles'
 import { useMetroStore } from '@/store'
 import type { LineBadgeOffsets, LineType, VisualStationLink, VisualTransfer } from '@/types/metro'
@@ -84,6 +84,8 @@ interface MetroDataInput {
     visualToLogical?: Record<string, Array<string>>
     visualTransfers?: Record<string, TransferInput>
   }
+  objects?: unknown
+  /** Старый формат: только реки. Читается как объекты вида `river`. */
   rivers?: unknown
   styles?: unknown
 }
@@ -382,9 +384,13 @@ export const UploadJson = ({ onSuccess, onError }: UploadJsonProps) => {
     await visualTransfersRepo.clear()
     await visualTransfersRepo.saveMany(transfers)
 
-    // Старые файлы без блока rivers дают карту без рек
-    await riversRepo.clear()
-    await riversRepo.saveMany(sanitizeRivers(metroData.rivers))
+    // Старые файлы без блока objects дают карту без рек и парков;
+    // блок rivers прежнего формата читается как реки
+    await objectsRepo.clear()
+    await objectsRepo.saveMany([
+      ...sanitizeObjects(metroData.objects),
+      ...sanitizeObjects(metroData.rivers, 'river'),
+    ])
 
     // Старые файлы без блока styles дают пустые стили, то есть значения темы
     await settingsRepo.clear()

@@ -4,7 +4,7 @@ import { Circle } from 'react-konva'
 
 const POINT_RADIUS = 7
 
-interface RiverPointHandleProps {
+interface ObjectPointHandleProps {
   point: Point
   color: string
   onMove: (point: Point) => void
@@ -20,7 +20,7 @@ const setCursor = (e: Konva.KonvaEventObject<MouseEvent>, cursor: string) => {
   if (stage) stage.container().style.cursor = cursor
 }
 
-export const RiverPointHandle = ({ point, color, onMove, onRemove }: RiverPointHandleProps) => {
+export const ObjectPointHandle = ({ point, color, onMove, onRemove }: ObjectPointHandleProps) => {
   const handleRemove = (e: Konva.KonvaEventObject<MouseEvent | TouchEvent>) => {
     stopBubble(e)
     onRemove()
