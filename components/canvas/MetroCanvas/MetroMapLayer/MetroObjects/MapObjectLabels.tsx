@@ -1,8 +1,14 @@
 'use client'
 
 import { LABEL_FONT_FAMILY } from '@/components/canvas/shared/labelFont'
+import {
+  formatObjectLabel,
+  OBJECT_LABEL_COLOR,
+  OBJECT_LABEL_FONT_SIZE,
+  OBJECT_LABEL_LINE_HEIGHT,
+} from '@/components/canvas/shared/objectLabelStyle'
 import { useLabelFontReady } from '@/components/canvas/shared/useLabelFontReady'
-import { useLabelTextStyle } from '@/components/canvas/shared/useLabelTextStyle'
+import { useTheme } from '@/context/theme-context'
 import { getObjectCenter } from '@/src/lib/objects/objectCenter'
 import { useMetroStore } from '@/store'
 import type Konva from 'konva'
@@ -21,14 +27,17 @@ const centerOnAnchor = (node: Konva.Text | null) => {
   node.offsetY(node.height() / 2)
 }
 
-/** Названия рек и парков на карте. Вид текста общий с подписями станций (вкладка стилей). */
+/**
+ * Названия рек и парков на карте. Размер, цвет и интервал заданы видом объекта
+ * (река синяя, парк зелёная) и не меняются в панели стилей.
+ */
 export const MapObjectLabels = () => {
+  const { theme } = useTheme()
   const objects = useMetroStore((state) => state.objects)
   const isDragEnabled = useMetroStore((state) => state.isDragEnabled)
   const updateObject = useMetroStore((state) => state.updateObject)
 
   const isFontReady = useLabelFontReady()
-  const { fontSize, fontStyle, fill, stroke } = useLabelTextStyle()
 
   if (!isFontReady) return null
 
@@ -39,6 +48,7 @@ export const MapObjectLabels = () => {
         if (!object.name || !center) return null
 
         const offset = object.labelOffset ?? { x: 0, y: 0 }
+        const color = OBJECT_LABEL_COLOR[object.kind][theme]
 
         const interactiveProps = isDragEnabled
           ? {
@@ -58,12 +68,12 @@ export const MapObjectLabels = () => {
             ref={(node) => centerOnAnchor(node)}
             x={center.x + offset.x}
             y={center.y + offset.y}
-            text={object.name}
-            fontSize={fontSize}
+            text={formatObjectLabel(object.kind, object.name)}
+            fontSize={OBJECT_LABEL_FONT_SIZE}
+            lineHeight={OBJECT_LABEL_LINE_HEIGHT[object.kind]}
             fontFamily={LABEL_FONT_FAMILY}
-            fontStyle={fontStyle}
-            fill={fill}
-            stroke={stroke}
+            fill={color}
+            stroke={color}
             strokeWidth={LABEL_STROKE_WIDTH}
             align="center"
             {...interactiveProps}

@@ -1,5 +1,7 @@
 import { lightenStage } from '@/components/ExportTools/DownloadPdf/helpers/lightenStage'
 import { LABEL_FONT_FAMILY } from '@/components/canvas/shared/labelFont'
+import { trackEvent } from '@/src/lib/analytics/track'
+import { ANALYTICS_EVENT } from '@/src/lib/analytics/types'
 import { getStage } from '@/src/lib/stageRegistry/stageRegistry'
 import { useMetroStore } from '@/store'
 import { useTranslations } from 'next-intl'
@@ -47,6 +49,7 @@ export const useDownloadPdf = () => {
 
       const pdf = await buildPdf(image)
       pdf.save(PDF_FILE_NAME)
+      trackEvent(ANALYTICS_EVENT.PDF_EXPORTED)
 
       setStatus({ type: 'success' })
     } catch (error) {

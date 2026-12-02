@@ -1,6 +1,8 @@
 'use client'
 
 import { Button } from '@/components/ui/Button'
+import { trackEvent } from '@/src/lib/analytics/track'
+import { ANALYTICS_EVENT } from '@/src/lib/analytics/types'
 import { linesRepo } from '@/src/lib/indexeddb/repositories/lines.repository'
 import { segmentsRepo } from '@/src/lib/indexeddb/repositories/segments.repository'
 import { stationsRepo } from '@/src/lib/indexeddb/repositories/stations.repository'
@@ -226,6 +228,7 @@ export const DownloadJson = () => {
         mapStyles
       )
       const size = triggerDownload(metroData)
+      trackEvent(ANALYTICS_EVENT.JSON_EXPORTED)
 
       setStatus({
         type: 'success',
