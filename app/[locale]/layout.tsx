@@ -3,6 +3,8 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
+import { AnalyticsTracker } from '@/components/analytics/AnalyticsTracker'
+import { ConsentBanner } from '@/components/analytics/ConsentBanner/ConsentBanner'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher/LanguageSwitcher'
 import { routing } from '@/i18n/routing'
 import { MetroStoreProvider } from '@/providers/MetroStoreProvider'
@@ -45,6 +47,8 @@ export default async function LocaleLayout({
       <MetroStoreProvider>
         <LanguageSwitcher />
         {children}
+        <ConsentBanner />
+        <AnalyticsTracker />
       </MetroStoreProvider>
     </NextIntlClientProvider>
   )

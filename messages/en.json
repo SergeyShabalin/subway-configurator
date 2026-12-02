@@ -373,5 +373,11 @@
     "resetLabel": "Reset label position",
     "deleteRiver": "Delete river",
     "deletePark": "Delete park"
+  },
+  "ConsentBanner": {
+    "title": "Visit statistics",
+    "text": "We collect anonymous statistics: country, device type and actions in the configurator. A random identifier is stored in your browser. Your name, email and IP address are not saved.",
+    "accept": "Accept",
+    "decline": "Decline"
   }
 }

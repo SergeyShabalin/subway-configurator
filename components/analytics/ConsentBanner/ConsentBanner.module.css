@@ -1,0 +1,63 @@
+.banner {
+    --consent-banner-width: 340px;
+    --consent-banner-offset: var(--spacing-4);
+
+    position: fixed;
+    right: var(--consent-banner-offset);
+    bottom: calc(var(--consent-banner-offset) + var(--safe-area-inset-bottom));
+    z-index: var(--z-index-toolbar);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    width: min(var(--consent-banner-width), calc(100vw - var(--consent-banner-offset) * 2));
+    padding: var(--spacing-5);
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-lg);
+    background: var(--modal-panel-bg);
+    box-shadow: var(--modal-shadow-soft);
+    color: var(--modal-text);
+    backdrop-filter: blur(var(--modal-blur)) saturate(var(--modal-saturate));
+    animation: consent-banner-in var(--transition-slow) both;
+}
+
+.title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    color: var(--modal-text);
+}
+
+.text {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    color: var(--text-secondary);
+}
+
+.actions {
+    display: flex;
+    gap: var(--spacing-2);
+    justify-content: flex-end;
+}
+
+/* На узких экранах снизу лежит панель инструментов: поднимаем баннер над ней */
+@media (max-width: 820px) {
+    .banner {
+        bottom: calc(
+                var(--sidebar-toolbar-height-mobile) + var(--consent-banner-offset) * 2 +
+                var(--safe-area-inset-bottom)
+        );
+    }
+}
+
+@keyframes consent-banner-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--spacing-3));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner {
+        animation: none;
+    }
+}
