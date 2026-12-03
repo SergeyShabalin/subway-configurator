@@ -379,5 +379,26 @@
     "text": "Recopilamos estadísticas anónimas: país, tipo de dispositivo y acciones en el configurador. Se guarda un identificador aleatorio en tu navegador. No se guardan tu nombre, correo ni dirección IP.",
     "accept": "Aceptar",
     "decline": "Rechazar"
+  },
+  "TransferStyles": {
+    "tab": "Transbordos",
+    "transferDescription": "Elige un transbordo y ajusta su aspecto: línea discontinua, punteada o continua, y su grosor.",
+    "transferLabel": "Transbordo",
+    "transferPlaceholder": "Selecciona un transbordo",
+    "styleLabel": "Tipo de línea",
+    "stylePlaceholder": "Selecciona un tipo",
+    "styleDashed": "Discontinua",
+    "styleDotted": "Punteada",
+    "styleSolid": "Continua",
+    "widthLabel": "Grosor: ×{value}",
+    "resetTransfer": "Restablecer grosor",
+    "resetAllTransfers": "Restablecer el grosor de todos los transbordos",
+    "hubsDescription": "Si tres o más estaciones están unidas por transbordos en un nudo, el nudo puede dibujarse como un único contorno redondeado.",
+    "noHubs": "Aún no hay nudos de tres o más estaciones. Une al menos tres estaciones con transbordos.",
+    "hubLabel": "Nudo",
+    "hubPlaceholder": "Selecciona un nudo",
+    "roundedLabel": "Nudo redondeado",
+    "paddingLabel": "Margen del contorno: {value}",
+    "resetHubs": "Restablecer todos los nudos"
   }
 }

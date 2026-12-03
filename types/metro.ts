@@ -187,6 +187,13 @@ export interface MapStyles {
   lineWidths?: Record<string, number>
   /** Множитель кривизны по id линии (0 — прямые углы). Нет записи: кривизна по умолчанию (×1). */
   lineCurvature?: Record<string, number>
+  /** Множитель толщины по id перехода. Нет записи: толщина по умолчанию (×1). */
+  transferWidths?: Record<string, number>
+  /**
+   * Скруглённые узлы пересадок: отступ контура от маркеров станций по ключу узла.
+   * Ключ — отсортированные id визуалов узла через «|». Нет записи: узел не скруглён.
+   */
+  roundedHubs?: Record<string, number>
 }
 
 export interface GraphData {

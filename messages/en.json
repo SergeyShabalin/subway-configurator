@@ -379,5 +379,26 @@
     "text": "We collect anonymous statistics: country, device type and actions in the configurator. A random identifier is stored in your browser. Your name, email and IP address are not saved.",
     "accept": "Accept",
     "decline": "Decline"
+  },
+  "TransferStyles": {
+    "tab": "Transfers",
+    "transferDescription": "Pick a transfer and set its look: dashed, dotted or solid line, and its width.",
+    "transferLabel": "Transfer",
+    "transferPlaceholder": "Select a transfer",
+    "styleLabel": "Line style",
+    "stylePlaceholder": "Select a style",
+    "styleDashed": "Dashed",
+    "styleDotted": "Dotted",
+    "styleSolid": "Solid",
+    "widthLabel": "Width: ×{value}",
+    "resetTransfer": "Reset width",
+    "resetAllTransfers": "Reset width of all transfers",
+    "hubsDescription": "When three or more stations are linked by transfers into one hub, the hub can be drawn as a single rounded outline.",
+    "noHubs": "No hubs of three or more stations yet. Link at least three stations with transfers.",
+    "hubLabel": "Hub",
+    "hubPlaceholder": "Select a hub",
+    "roundedLabel": "Rounded hub",
+    "paddingLabel": "Outline padding: {value}",
+    "resetHubs": "Reset all hubs"
   }
 }

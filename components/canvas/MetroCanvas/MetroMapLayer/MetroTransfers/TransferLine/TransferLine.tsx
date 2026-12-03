@@ -9,9 +9,14 @@ import { CANVAS_HOVER_COLOR, CANVAS_TRANSFER_OUTLINE } from '@/components/canvas
 import { useTheme } from '@/context/theme-context'
 import type { VisualStation } from '@/types/metro'
 
-import { DASH_PATTERN, FALLBACK_COLOR } from '../constants'
+import {
+  FALLBACK_COLOR,
+  TRANSFER_HIT_WIDTH,
+  TRANSFER_LINE_WIDTH,
+  TRANSFER_OUTLINE_WIDTH,
+} from '../constants'
+import { getTransferDash } from '../utils/getTransferDash'
 import { getTransferGradient } from '../utils/getTransferGradient'
-import { getTransferStyle } from '../utils/getTransferStyle'
 
 interface TransferLineProps {
   id: string
@@ -22,6 +27,8 @@ interface TransferLineProps {
   hovered: boolean
   dimmed: boolean
   style?: string
+  /** Множитель толщины (×1 — по умолчанию) */
+  widthScale: number
   onMouseEnter: (e: Konva.KonvaEventObject<MouseEvent>, id: string) => void
   onMouseLeave: (e: Konva.KonvaEventObject<MouseEvent>) => void
   onClick: (e: Konva.KonvaEventObject<MouseEvent | TouchEvent>, id: string) => void
@@ -36,6 +43,7 @@ export const TransferLine = ({
   hovered,
   dimmed,
   style,
+  widthScale,
   onMouseEnter,
   onMouseLeave,
   onClick,
@@ -43,7 +51,7 @@ export const TransferLine = ({
   const { theme } = useTheme()
 
   const points = [from.x, from.y, to.x, to.y]
-  const dash = DASH_PATTERN[getTransferStyle(style)]
+  const dash = getTransferDash(style, widthScale)
 
   const outlineColor = CANVAS_TRANSFER_OUTLINE[theme]
   const hoverColor = CANVAS_HOVER_COLOR[theme]
@@ -76,7 +84,7 @@ export const TransferLine = ({
       <Line
         points={points}
         stroke={outlineColor}
-        strokeWidth={5}
+        strokeWidth={TRANSFER_OUTLINE_WIDTH * widthScale}
         dash={dash}
         opacity={0.8}
         lineCap="round"
@@ -86,11 +94,11 @@ export const TransferLine = ({
       <Line
         points={points}
         stroke={hovered ? hoverColor : dimmed ? dimmedColor : undefined}
-        strokeWidth={3}
+        strokeWidth={TRANSFER_LINE_WIDTH * widthScale}
         dash={dash}
         opacity={0.95}
         lineCap="round"
-        hitStrokeWidth={20}
+        hitStrokeWidth={Math.max(TRANSFER_HIT_WIDTH, TRANSFER_OUTLINE_WIDTH * widthScale)}
         {...gradientProps}
         {...interactionProps}
       />

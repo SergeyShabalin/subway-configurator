@@ -1,3 +1,4 @@
+import { transfersService, type TransferStyle } from '@/src/lib/services/transfers.service'
 import type {
   BadgeEnd,
   Line,
@@ -54,6 +55,8 @@ export interface GraphSlice extends GraphEntities {
   setGraph: (graph: GraphEntities) => void
   updateLineBadgeOffset: (lineId: string, end: BadgeEnd, offset: Point) => void
   updateLineCircle: (lineId: string, circle: LineCircle | undefined) => void
+  /** Меняет вид перехода в сторе сразу, запись в БД идёт следом без ожидания. */
+  updateTransferStyle: (transferId: string, style: TransferStyle) => void
 }
 
 const indexById = <T extends { id: string }>(items: ReadonlyArray<T>): Record<string, T> => {
@@ -107,4 +110,15 @@ export const createGraphSlice: SliceCreator<GraphSlice, MetroStore> = (set) => (
         linesById: { ...state.linesById, [lineId]: updated },
       }
     }),
+  updateTransferStyle: (transferId, style) => {
+    set((state) => ({
+      visualTransfers: state.visualTransfers.map((transfer) =>
+        transfer.id === transferId ? { ...transfer, style } : transfer
+      ),
+    }))
+
+    transfersService
+      .updateStyle(transferId, style)
+      .catch((error) => console.error('Save transfer style failed:', error))
+  },
 })

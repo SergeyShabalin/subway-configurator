@@ -4,10 +4,12 @@ import {
   clearAllStations,
   clearLabels,
   clearLine,
+  clearSection,
   clearStationLine,
   compactStyles,
   mergeLabels,
   mergeStationStyle,
+  withIdValue,
   withLineValue,
 } from '@/src/lib/styles/styleOperations'
 import type { LabelStyle, MapStyles, StationKind, StationStyle } from '@/types/metro'
@@ -42,6 +44,14 @@ export interface StyleSlice {
   resetLineStyle: (lineId: string) => void
   /** Сбрасывает толщину и кривизну всех линий. */
   resetLineStyles: () => void
+  /** Множитель толщины перехода. `undefined` сбрасывает переход к толщине по умолчанию. */
+  updateTransferWidth: (transferId: string, scale: number | undefined) => void
+  /** Сбрасывает толщину всех переходов. */
+  resetTransferWidths: () => void
+  /** Отступ контура скруглённого узла. `undefined` убирает скругление узла. */
+  updateHubPadding: (hubKey: string, padding: number | undefined) => void
+  /** Убирает скругление у всех узлов. */
+  resetHubs: () => void
 }
 
 export const createStyleSlice: SliceCreator<StyleSlice> = (set, get) => {
@@ -70,5 +80,12 @@ export const createStyleSlice: SliceCreator<StyleSlice> = (set, get) => {
       commit((s) => withLineValue(s, 'lineCurvature', lineId, scale)),
     resetLineStyle: (lineId) => commit((s) => clearLine(s, lineId)),
     resetLineStyles: () => commit(clearAllLines),
+
+    updateTransferWidth: (transferId, scale) =>
+      commit((s) => withIdValue(s, 'transferWidths', transferId, scale)),
+    resetTransferWidths: () => commit((s) => clearSection(s, 'transferWidths')),
+    updateHubPadding: (hubKey, padding) =>
+      commit((s) => withIdValue(s, 'roundedHubs', hubKey, padding)),
+    resetHubs: () => commit((s) => clearSection(s, 'roundedHubs')),
   }
 }
