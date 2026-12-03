@@ -14,6 +14,14 @@ import { STATION_KINDS } from './stationStyle'
 export type LineValueKey = 'lineWidths' | 'lineCurvature'
 const LINE_VALUE_KEYS: ReadonlyArray<LineValueKey> = ['lineWidths', 'lineCurvature']
 
+/** Секции стилей вида «число на переход или узел». */
+export type TransferValueKey = 'transferWidths' | 'roundedHubs'
+const TRANSFER_VALUE_KEYS: ReadonlyArray<TransferValueKey> = ['transferWidths', 'roundedHubs']
+
+/** Все секции вида «число на id». */
+export type ValueKey = LineValueKey | TransferValueKey
+const ALL_VALUE_KEYS: ReadonlyArray<ValueKey> = [...LINE_VALUE_KEYS, ...TRANSFER_VALUE_KEYS]
+
 export const mergeLabels = (styles: MapStyles, patch: LabelStyle): MapStyles => ({
   ...styles,
   labels: { ...styles.labels, ...patch },
@@ -44,18 +52,33 @@ export const clearAllStations = (styles: MapStyles): MapStyles => ({
   stations: undefined,
 })
 
+/** Задаёт или убирает (`undefined`) число для одного id в секции вида «число на id». */
+export const withIdValue = (
+  styles: MapStyles,
+  key: ValueKey,
+  id: string,
+  value: number | undefined
+): MapStyles => {
+  const values = { ...styles[key] }
+  if (value === undefined) delete values[id]
+  else values[id] = value
+
+  const next: MapStyles = { ...styles }
+  next[key] = values
+  return next
+}
+
 export const withLineValue = (
   styles: MapStyles,
   key: LineValueKey,
   lineId: string,
   value: number | undefined
-): MapStyles => {
-  const values = { ...styles[key] }
-  if (value === undefined) delete values[lineId]
-  else values[lineId] = value
+): MapStyles => withIdValue(styles, key, lineId, value)
 
+/** Очищает секцию целиком. */
+export const clearSection = (styles: MapStyles, key: ValueKey): MapStyles => {
   const next: MapStyles = { ...styles }
-  next[key] = values
+  next[key] = undefined
   return next
 }
 
@@ -64,11 +87,8 @@ export const clearLine = (styles: MapStyles, lineId: string): MapStyles =>
   LINE_VALUE_KEYS.reduce((acc, key) => withLineValue(acc, key, lineId, undefined), styles)
 
 /** Сбрасывает числовые настройки всех линий. */
-export const clearAllLines = (styles: MapStyles): MapStyles => {
-  const next: MapStyles = { ...styles }
-  for (const key of LINE_VALUE_KEYS) next[key] = undefined
-  return next
-}
+export const clearAllLines = (styles: MapStyles): MapStyles =>
+  LINE_VALUE_KEYS.reduce(clearSection, styles)
 
 /**
  * Убирает undefined-поля; пустая секция превращается в undefined.
@@ -108,7 +128,7 @@ export const compactStyles = (styles: MapStyles): MapStyles => {
     ...(stations && { stations }),
   }
 
-  for (const key of LINE_VALUE_KEYS) {
+  for (const key of ALL_VALUE_KEYS) {
     const values = styles[key]
     if (values && Object.keys(values).length) result[key] = values
   }
