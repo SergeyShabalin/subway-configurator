@@ -48,9 +48,9 @@ export interface StyleSlice {
   updateTransferWidth: (transferId: string, scale: number | undefined) => void
   /** Сбрасывает толщину всех переходов. */
   resetTransferWidths: () => void
-  /** Отступ контура скруглённого узла. `undefined` убирает скругление узла. */
-  updateHubPadding: (hubKey: string, padding: number | undefined) => void
-  /** Убирает скругление у всех узлов. */
+  /** Включает кольцо узла и задаёт его кривизну (0 — хорды). `undefined` убирает кольцо. */
+  updateHubCurvature: (hubKey: string, scale: number | undefined) => void
+  /** Убирает кольца у всех узлов. */
   resetHubs: () => void
 }
 
@@ -84,8 +84,8 @@ export const createStyleSlice: SliceCreator<StyleSlice> = (set, get) => {
     updateTransferWidth: (transferId, scale) =>
       commit((s) => withIdValue(s, 'transferWidths', transferId, scale)),
     resetTransferWidths: () => commit((s) => clearSection(s, 'transferWidths')),
-    updateHubPadding: (hubKey, padding) =>
-      commit((s) => withIdValue(s, 'roundedHubs', hubKey, padding)),
+    updateHubCurvature: (hubKey, scale) =>
+      commit((s) => withIdValue(s, 'roundedHubs', hubKey, scale)),
     resetHubs: () => commit((s) => clearSection(s, 'roundedHubs')),
   }
 }

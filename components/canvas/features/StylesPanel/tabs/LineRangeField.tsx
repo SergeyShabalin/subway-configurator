@@ -5,10 +5,17 @@ interface LineRangeFieldProps {
   label: string
   spec: LineValueSpec
   value: number
+  disabled?: boolean
   onChange: (value: number) => void
 }
 
-export const LineRangeField = ({ label, spec, value, onChange }: LineRangeFieldProps) => (
+export const LineRangeField = ({
+  label,
+  spec,
+  value,
+  disabled = false,
+  onChange,
+}: LineRangeFieldProps) => (
   <div className={styles.field}>
     <span className={styles.label}>{label}</span>
     <input
@@ -18,6 +25,7 @@ export const LineRangeField = ({ label, spec, value, onChange }: LineRangeFieldP
       max={spec.max}
       step={spec.step}
       value={value}
+      disabled={disabled}
       onChange={(e) => onChange(Number(e.target.value))}
     />
   </div>

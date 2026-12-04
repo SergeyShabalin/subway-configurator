@@ -7,31 +7,29 @@ import { resolveTransferWidthScale, TRANSFER_WIDTH_SPEC } from '@/src/lib/styles
 import { useMetroStore } from '@/store'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { useVisualLookup } from '../hooks/useVisualLookup'
 import styles from './LabelStyleTab.module.css'
 import { LineRangeField } from './LineRangeField'
-import { buildTransferOptions, createVisualNamer } from './transferOptions'
+import { buildTransferOptions } from './transferOptions'
 
 export const TransferLineSection = () => {
   const t = useTranslations('TransferStyles')
   const visualTransfers = useMetroStore((state) => state.visualTransfers)
-  const visualToStations = useMetroStore((state) => state.visualToStations)
-  const stationsById = useMetroStore((state) => state.stationsById)
   const transferWidths = useMetroStore((state) => state.styles.transferWidths)
   const updateTransferStyle = useMetroStore((state) => state.updateTransferStyle)
   const updateTransferWidth = useMetroStore((state) => state.updateTransferWidth)
   const resetTransferWidths = useMetroStore((state) => state.resetTransferWidths)
+  const { nameOf, linesOf } = useVisualLookup()
 
   const [transferId, setTransferId] = useState('')
 
   const transfer = visualTransfers.find((item) => item.id === transferId)
-  const options = buildTransferOptions(
-    visualTransfers,
-    createVisualNamer(visualToStations, stationsById)
-  )
+  const options = buildTransferOptions(visualTransfers, nameOf, linesOf)
   const styleOptions: Array<DropdownOption<string>> = [
     { value: 'dashed', label: t('styleDashed') },
     { value: 'dotted', label: t('styleDotted') },
     { value: 'solid', label: t('styleSolid') },
+    { value: 'bridge', label: t('styleBridge') },
   ]
 
   const widthScale = resolveTransferWidthScale(transferWidths, transferId)

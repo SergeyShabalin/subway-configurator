@@ -1,7 +1,5 @@
 'use client'
 
-import { Fragment } from 'react'
-
 import { useRoute } from '@/components/canvas/shared/routing/useRoute'
 import { resolveTransferWidthScale } from '@/src/lib/styles/transferStyle'
 import { useMetroStore } from '@/store'
@@ -11,7 +9,10 @@ import { TransferLine } from '@/components/canvas/MetroCanvas/MetroMapLayer/Metr
 import { useRoundedHubs } from './hooks/useRoundedHubs'
 import { useTransferColors } from './hooks/useTransferColors'
 import { useTransferInteractions } from './hooks/useTransferInteractions'
-import { TransferHubShape } from './TransferHub/TransferHubShape'
+import { TransferBridge } from './TransferBridge/TransferBridge'
+import { TransferHubRing } from './TransferHub/TransferHubRing'
+import type { TransferEdgeProps } from './types'
+import { getTransferStyle } from './utils/getTransferStyle'
 
 interface MetroTransfersProps {
   visuals: Record<string, VisualStation>
@@ -33,9 +34,12 @@ export const MetroTransfers = ({ visuals, onTransferClick }: MetroTransfersProps
   return (
     <>
       {hubs.map((hub) => (
-        <TransferHubShape
+        <TransferHubRing
           key={hub.key}
-          path={hub.path}
+          visualIds={hub.visualIds}
+          visuals={visuals}
+          colors={visualColors}
+          curvature={hub.curvature}
           dimmed={routeVisualIds ? hub.visualIds.some((id) => !routeVisualIds.has(id)) : false}
         />
       ))}
@@ -48,28 +52,27 @@ export const MetroTransfers = ({ visuals, onTransferClick }: MetroTransfersProps
 
         if (!from || !to) return null
 
-        const isDimmed = routeVisualIds
-          ? !routeVisualIds.has(transfer.from_visual_id) ||
-            !routeVisualIds.has(transfer.to_visual_id)
-          : false
+        const edge: TransferEdgeProps = {
+          id: transfer.id,
+          from,
+          to,
+          fromColor: visualColors[transfer.from_visual_id],
+          toColor: visualColors[transfer.to_visual_id],
+          hovered: hoveredTransfer === transfer.id,
+          dimmed: routeVisualIds
+            ? !routeVisualIds.has(transfer.from_visual_id) ||
+              !routeVisualIds.has(transfer.to_visual_id)
+            : false,
+          widthScale: resolveTransferWidthScale(transferWidths, transfer.id),
+          onMouseEnter: handleMouseEnter,
+          onMouseLeave: handleMouseLeave,
+          onClick: (e, id) => handleClick(e, id, onTransferClick),
+        }
 
-        return (
-          <Fragment key={transfer.id}>
-            <TransferLine
-              id={transfer.id}
-              from={from}
-              to={to}
-              fromColor={visualColors[transfer.from_visual_id]}
-              toColor={visualColors[transfer.to_visual_id]}
-              hovered={hoveredTransfer === transfer.id}
-              dimmed={isDimmed}
-              style={transfer.style}
-              widthScale={resolveTransferWidthScale(transferWidths, transfer.id)}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-              onClick={(e, id) => handleClick(e, id, onTransferClick)}
-            />
-          </Fragment>
+        return getTransferStyle(transfer.style) === 'bridge' ? (
+          <TransferBridge key={transfer.id} {...edge} />
+        ) : (
+          <TransferLine key={transfer.id} {...edge} style={transfer.style} />
         )
       })}
     </>

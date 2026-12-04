@@ -382,7 +382,7 @@
   },
   "TransferStyles": {
     "tab": "Transbordos",
-    "transferDescription": "Elige un transbordo y ajusta su aspecto: línea discontinua, punteada o continua, y su grosor.",
+    "transferDescription": "Elige un transbordo y ajusta su aspecto: discontinuo, punteado, continuo o puente, y su grosor.",
     "transferLabel": "Transbordo",
     "transferPlaceholder": "Selecciona un transbordo",
     "styleLabel": "Tipo de línea",
@@ -390,15 +390,16 @@
     "styleDashed": "Discontinua",
     "styleDotted": "Punteada",
     "styleSolid": "Continua",
+    "styleBridge": "Puente",
     "widthLabel": "Grosor: ×{value}",
     "resetTransfer": "Restablecer grosor",
     "resetAllTransfers": "Restablecer el grosor de todos los transbordos",
-    "hubsDescription": "Si tres o más estaciones están unidas por transbordos en un nudo, el nudo puede dibujarse como un único contorno redondeado.",
+    "hubsDescription": "Si tres o más estaciones están unidas por transbordos en un nudo, el nudo puede dibujarse como un único anillo con los colores de las líneas.",
     "noHubs": "Aún no hay nudos de tres o más estaciones. Une al menos tres estaciones con transbordos.",
     "hubLabel": "Nudo",
     "hubPlaceholder": "Selecciona un nudo",
-    "roundedLabel": "Nudo redondeado",
-    "paddingLabel": "Margen del contorno: {value}",
+    "roundedLabel": "Anillo en lugar de transbordos",
+    "hubWidthLabel": "Grosor del anillo: ×{value}",
     "resetHubs": "Restablecer todos los nudos"
   }
 }
