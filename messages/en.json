@@ -382,7 +382,7 @@
   },
   "TransferStyles": {
     "tab": "Transfers",
-    "transferDescription": "Pick a transfer and set its look: dashed, dotted or solid line, and its width.",
+    "transferDescription": "Pick a transfer and set its look: dashed, dotted, solid or bridge, and its width.",
     "transferLabel": "Transfer",
     "transferPlaceholder": "Select a transfer",
     "styleLabel": "Line style",
@@ -390,15 +390,16 @@
     "styleDashed": "Dashed",
     "styleDotted": "Dotted",
     "styleSolid": "Solid",
+    "styleBridge": "Bridge",
     "widthLabel": "Width: ×{value}",
     "resetTransfer": "Reset width",
     "resetAllTransfers": "Reset width of all transfers",
-    "hubsDescription": "When three or more stations are linked by transfers into one hub, the hub can be drawn as a single rounded outline.",
+    "hubsDescription": "When three or more stations are linked by transfers into one hub, the hub can be drawn as a single ring in the line colors.",
     "noHubs": "No hubs of three or more stations yet. Link at least three stations with transfers.",
     "hubLabel": "Hub",
     "hubPlaceholder": "Select a hub",
-    "roundedLabel": "Rounded hub",
-    "paddingLabel": "Outline padding: {value}",
+    "roundedLabel": "Ring instead of transfers",
+    "hubWidthLabel": "Ring width: ×{value}",
     "resetHubs": "Reset all hubs"
   }
 }

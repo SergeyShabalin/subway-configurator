@@ -70,7 +70,7 @@ export interface VisualTransfer {
   from_visual_id: string
   to_visual_id: string
   time_minutes: number
-  style?: 'dashed' | 'solid' | 'dotted'
+  style?: 'dashed' | 'solid' | 'dotted' | 'bridge'
 }
 
 export interface VisualStationLink {
@@ -190,8 +190,9 @@ export interface MapStyles {
   /** Множитель толщины по id перехода. Нет записи: толщина по умолчанию (×1). */
   transferWidths?: Record<string, number>
   /**
-   * Скруглённые узлы пересадок: отступ контура от маркеров станций по ключу узла.
-   * Ключ — отсортированные id визуалов узла через «|». Нет записи: узел не скруглён.
+   * Узлы пересадок, нарисованные кольцом: множитель кривизны кольца по ключу узла
+   * (0 — прямые хорды между станциями, ×1 — окружность через станции).
+   * Ключ — отсортированные id визуалов узла через «|». Нет записи: узел рисуется переходами.
    */
   roundedHubs?: Record<string, number>
 }

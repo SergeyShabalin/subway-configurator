@@ -26,3 +26,18 @@ export const lineMarker = (lines: ReadonlyArray<Line>): ReactNode => {
     </span>
   )
 }
+
+/** Значки двух узлов подряд («откуда → куда»): для опций переходов. */
+export const lineMarkerPair = (from: ReadonlyArray<Line>, to: ReadonlyArray<Line>): ReactNode => {
+  const fromMarker = lineMarker(from)
+  const toMarker = lineMarker(to)
+  if (!fromMarker && !toMarker) return undefined
+
+  return (
+    <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      {fromMarker}
+      <span aria-hidden="true">→</span>
+      {toMarker}
+    </span>
+  )
+}

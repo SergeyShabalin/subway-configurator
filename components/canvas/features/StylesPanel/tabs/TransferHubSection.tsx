@@ -3,33 +3,36 @@
 import { Button } from '@/components/ui/Button'
 import { Dropdown } from '@/components/ui/Dropdown'
 import { Switch } from '@/components/ui/Switch/Switch'
-import { HUB_PADDING_SPEC } from '@/src/lib/styles/transferStyle'
+import { LINE_CURVATURE_SPEC } from '@/src/lib/styles/lineCurvature'
 import { findTransferHubs } from '@/src/lib/transfers/findTransferHubs'
 import { useMetroStore } from '@/store'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { useVisualLookup } from '../hooks/useVisualLookup'
 import styles from './LabelStyleTab.module.css'
 import { LineRangeField } from './LineRangeField'
-import { buildHubOptions, createVisualNamer } from './transferOptions'
+import { buildHubOptions } from './transferOptions'
 
 export const TransferHubSection = () => {
   const t = useTranslations('TransferStyles')
+  const tStyles = useTranslations('StylesPanel')
   const visuals = useMetroStore((state) => state.visuals)
   const visualTransfers = useMetroStore((state) => state.visualTransfers)
-  const visualToStations = useMetroStore((state) => state.visualToStations)
-  const stationsById = useMetroStore((state) => state.stationsById)
   const roundedHubs = useMetroStore((state) => state.styles.roundedHubs)
-  const updateHubPadding = useMetroStore((state) => state.updateHubPadding)
+  const updateHubCurvature = useMetroStore((state) => state.updateHubCurvature)
   const resetHubs = useMetroStore((state) => state.resetHubs)
+  const { nameOf, linesOf } = useVisualLookup()
 
   const [hubKey, setHubKey] = useState('')
 
   const hubs = findTransferHubs(visualTransfers, visuals)
-  const hub = hubs.find((item) => item.key === hubKey)
-  const options = buildHubOptions(hubs, createVisualNamer(visualToStations, stationsById))
+  // Единственный узел выбирается сам, чтобы настройки были видны сразу
+  const hub = hubs.find((item) => item.key === hubKey) ?? (hubs.length === 1 ? hubs[0] : undefined)
+  const options = buildHubOptions(hubs, nameOf, linesOf)
 
-  const padding = hub ? roundedHubs?.[hub.key] : undefined
-  const isRounded = padding !== undefined
+  const storedCurvature = hub ? roundedHubs?.[hub.key] : undefined
+  const isRounded = storedCurvature !== undefined
+  const curvature = storedCurvature ?? LINE_CURVATURE_SPEC.fallback
 
   return (
     <>
@@ -54,19 +57,18 @@ export const TransferHubSection = () => {
               label={t('roundedLabel')}
               checked={isRounded}
               onCheckedChange={(checked) =>
-                updateHubPadding(hub.key, checked ? HUB_PADDING_SPEC.fallback : undefined)
+                updateHubCurvature(hub.key, checked ? LINE_CURVATURE_SPEC.fallback : undefined)
               }
             />
           </div>
 
-          {isRounded && (
-            <LineRangeField
-              label={t('paddingLabel', { value: padding })}
-              spec={HUB_PADDING_SPEC}
-              value={padding}
-              onChange={(value) => updateHubPadding(hub.key, value)}
-            />
-          )}
+          <LineRangeField
+            label={tStyles('lineCurvatureLabel', { value: curvature.toFixed(1) })}
+            spec={LINE_CURVATURE_SPEC}
+            value={curvature}
+            disabled={!isRounded}
+            onChange={(value) => updateHubCurvature(hub.key, value)}
+          />
         </>
       )}
 

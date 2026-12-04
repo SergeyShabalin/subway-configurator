@@ -175,14 +175,16 @@ export class StationsService extends BaseService {
 
       const transfersToDelete = new Map<string, { id: string }>()
       for (const list of transfersArrays) {
-        for (const tr of list) {
-          transfersToDelete.set(tr.id, tr)
+        for (const transfer of list) {
+          transfersToDelete.set(transfer.id, transfer)
         }
       }
 
       const lineIds = [
         ...new Set(
-          stationsToDelete.filter((s): s is Station => s !== undefined).map((s) => s.line_id)
+          stationsToDelete
+            .filter((station): station is Station => station !== undefined)
+            .map((station) => station.line_id)
         ),
       ]
 
@@ -198,7 +200,9 @@ export class StationsService extends BaseService {
         ...linksToDelete.map((link) => visualStationLinksRepo.deleteLink(link)),
         ...visualIds.map((visualId) => visualsRepo.delete(visualId)),
         ...idsArray.map((id) => stationsRepo.delete(id)),
-        ...[...transfersToDelete.values()].map((tr) => visualTransfersRepo.delete(tr.id)),
+        ...[...transfersToDelete.values()].map((transfer) =>
+          visualTransfersRepo.delete(transfer.id)
+        ),
       ])
 
       const visualIdSet = new Set(visualIds)
@@ -220,59 +224,75 @@ export class StationsService extends BaseService {
    * Удаляет одну логическую станцию с одной линии.
    *
    * Важно:
-   * - удаляются только сегменты этой линии (не трогаем перегоны пересадочных линий);
-   * - из visualStationIds линии убираются все визуалы, которые осиротели;
-   * - визуалы/пересадки других линий не трогаются.
+   * - удаляются только сегменты текущей линии;
+   * - визуальные узлы удаляются из visualStationIds текущей линии;
+   * - сам визуальный узел удаляется глобально только при отсутствии других связей;
+   * - пересадки и визуалы других линий сохраняются.
    */
   async deleteFromLine(stationId: string): Promise<void> {
-    const station = await stationsRepo.getById(stationId)
-    if (!station) {
-      throw new Error(`Station ${stationId} not found`)
-    }
+    return this.run(CONTEXT.deleteFromLine, async () => {
+      const station = await stationsRepo.getById(stationId)
 
-    const [line, links, segments] = await Promise.all([
-      linesRepo.getById(station.line_id),
-      visualStationLinksRepo.getByStationId(stationId),
-      segmentsRepo.getByStationId(stationId),
-    ])
+      if (!station) {
+        throw new Error(`Station ${stationId} not found`)
+      }
 
-    const ownSegments = segments.filter((segment) => segment.line_id === station.line_id)
-    const visualIds = [...new Set(links.map((link) => link.visual_id))]
+      const [line, links, segments] = await Promise.all([
+        linesRepo.getById(station.line_id),
+        visualStationLinksRepo.getByStationId(stationId),
+        segmentsRepo.getByStationId(stationId),
+      ])
 
-    if (line) {
-      await segmentsService.bridgeRemoved(line, new Set([stationId]))
-    }
+      const ownSegments = segments.filter((segment) => segment.line_id === station.line_id)
 
-    const linksPerVisual = await Promise.all(
-      visualIds.map((visualId) => visualStationLinksRepo.getByVisualId(visualId))
-    )
-    const orphanVisualIds = visualIds.filter((_, index) =>
-      linksPerVisual[index].every((link) => link.station_id === stationId)
-    )
-    const orphanVisualSet = new Set(orphanVisualIds)
+      const visualIds = [...new Set(links.map((link) => link.visual_id))]
+      const visualIdSet = new Set(visualIds)
 
-    const transfersArrays = await Promise.all(
-      orphanVisualIds.map((visualId) => visualTransfersRepo.getByVisualId(visualId))
-    )
-    const transfersToDelete = new Map<string, { id: string }>()
-    for (const list of transfersArrays) {
-      for (const tr of list) transfersToDelete.set(tr.id, tr)
-    }
+      if (line) {
+        await segmentsService.bridgeRemoved(line, new Set([stationId]))
+      }
 
-    await Promise.all([
-      ...ownSegments.map((segment) => segmentsRepo.delete(segment.id)),
-      ...links.map((link) => visualStationLinksRepo.deleteLink(link)),
-      stationsRepo.delete(stationId),
-      ...orphanVisualIds.map((id) => visualsRepo.delete(id)),
-      ...[...transfersToDelete.values()].map((tr) => visualTransfersRepo.delete(tr.id)),
-    ])
+      const linksPerVisual = await Promise.all(
+        visualIds.map((visualId) => visualStationLinksRepo.getByVisualId(visualId))
+      )
 
-    if (line) {
+      // Глобально удаляем только визуалы, у которых больше не осталось связей.
+      const orphanVisualIds = visualIds.filter((_, index) =>
+        linksPerVisual[index].every((link) => link.station_id === stationId)
+      )
+
+      const transfersArrays = await Promise.all(
+        orphanVisualIds.map((visualId) => visualTransfersRepo.getByVisualId(visualId))
+      )
+
+      const transfersToDelete = new Map<string, { id: string }>()
+
+      for (const list of transfersArrays) {
+        for (const transfer of list) {
+          transfersToDelete.set(transfer.id, transfer)
+        }
+      }
+
+      await Promise.all([
+        ...ownSegments.map((segment) => segmentsRepo.delete(segment.id)),
+        ...links.map((link) => visualStationLinksRepo.deleteLink(link)),
+        stationsRepo.delete(stationId),
+        ...orphanVisualIds.map((visualId) => visualsRepo.delete(visualId)),
+        ...[...transfersToDelete.values()].map((transfer) =>
+          visualTransfersRepo.delete(transfer.id)
+        ),
+      ])
+
+      if (!line) return
+
       await linesRepo.update(line.id, {
         logicalStationIds: (line.logicalStationIds ?? []).filter((id) => id !== stationId),
-        visualStationIds: (line.visualStationIds ?? []).filter((id) => !orphanVisualSet.has(id)),
+
+        // Удаляем визуал из текущей линии независимо от того,
+        // используется ли этот визуальный узел на других линиях.
+        visualStationIds: (line.visualStationIds ?? []).filter((id) => !visualIdSet.has(id)),
       })
-    }
+    })
   }
 
   /**
@@ -285,57 +305,74 @@ export class StationsService extends BaseService {
     if (stationIds.size === 0) return
 
     const idsArray = [...stationIds]
+
     const [linksArrays, segmentsArrays] = await Promise.all([
       Promise.all(idsArray.map((id) => visualStationLinksRepo.getByStationId(id))),
       Promise.all(idsArray.map((id) => segmentsRepo.getByStationId(id))),
     ])
 
     const linksToDelete = ([] as Array<VisualStationLink>).concat(...linksArrays)
-    const visualIds = [...new Set(linksToDelete.map((l) => l.visual_id))]
+    const visualIds = [...new Set(linksToDelete.map((link) => link.visual_id))]
 
     const segmentsToDelete = new Map<string, Segment>()
+
     for (const segments of segmentsArrays) {
       for (const segment of segments) {
-        if (segment.line_id === line.id) segmentsToDelete.set(segment.id, segment)
+        if (segment.line_id === line.id) {
+          segmentsToDelete.set(segment.id, segment)
+        }
       }
     }
 
     const linksPerVisual = await Promise.all(
       visualIds.map((visualId) => visualStationLinksRepo.getByVisualId(visualId))
     )
+
     const orphanVisualIds = visualIds.filter((_, index) =>
       linksPerVisual[index].every((link) => stationIds.has(link.station_id))
     )
+
     const orphanVisualSet = new Set(orphanVisualIds)
 
     const transfersArrays = await Promise.all(
       orphanVisualIds.map((visualId) => visualTransfersRepo.getByVisualId(visualId))
     )
+
     const transfersToDelete = new Map<string, { id: string }>()
+
     for (const list of transfersArrays) {
-      for (const tr of list) transfersToDelete.set(tr.id, tr)
+      for (const transfer of list) {
+        transfersToDelete.set(transfer.id, transfer)
+      }
     }
 
     await Promise.all([
-      ...[...segmentsToDelete.values()].map((s) => segmentsRepo.delete(s.id)),
+      ...[...segmentsToDelete.values()].map((segment) => segmentsRepo.delete(segment.id)),
       ...linksToDelete.map((link) => visualStationLinksRepo.deleteLink(link)),
       ...idsArray.map((id) => stationsRepo.delete(id)),
-      ...orphanVisualIds.map((id) => visualsRepo.delete(id)),
-      ...[...transfersToDelete.values()].map((tr) => visualTransfersRepo.delete(tr.id)),
+      ...orphanVisualIds.map((visualId) => visualsRepo.delete(visualId)),
+      ...[...transfersToDelete.values()].map((transfer) => visualTransfersRepo.delete(transfer.id)),
     ])
 
     const allLines = await linesRepo.getAll()
-    const otherLines = allLines.filter((l) => l.id !== line.id)
+    const otherLines = allLines.filter((item) => item.id !== line.id)
 
     await Promise.all(
       otherLines.map((otherLine) => {
         const nextLogical = (otherLine.logicalStationIds ?? []).filter((id) => !stationIds.has(id))
+
         const nextVisual = (otherLine.visualStationIds ?? []).filter(
           (id) => !orphanVisualSet.has(id)
         )
+
         const logicalChanged = nextLogical.length !== (otherLine.logicalStationIds ?? []).length
+
         const visualChanged = nextVisual.length !== (otherLine.visualStationIds ?? []).length
-        if (!logicalChanged && !visualChanged) return Promise.resolve()
+
+        if (!logicalChanged && !visualChanged) {
+          return Promise.resolve()
+        }
+
         return linesRepo.update(otherLine.id, {
           logicalStationIds: nextLogical,
           visualStationIds: nextVisual,
@@ -370,6 +407,7 @@ export class StationsService extends BaseService {
     )
 
     const stationIds = new Set<string>()
+
     for (const linksForVisual of linksPerVisual) {
       for (const link of linksForVisual) {
         stationIds.add(link.station_id)
@@ -384,7 +422,11 @@ export class StationsService extends BaseService {
     line: Line
   ): Promise<{ visualId: string; name: string; isNewVisual: boolean }> {
     if (!data.transferToVisualId) {
-      return { visualId: this.generateId(), name: data.name, isNewVisual: true }
+      return {
+        visualId: this.generateId(),
+        name: data.name,
+        isNewVisual: true,
+      }
     }
 
     const existingLinks = await visualStationLinksRepo.getByVisualId(data.transferToVisualId)
@@ -394,6 +436,7 @@ export class StationsService extends BaseService {
     }
 
     const primaryStation = await stationsRepo.getById(existingLinks[0].station_id)
+
     if (!primaryStation) {
       throw new Error('TRANSFER_STATION_NOT_FOUND')
     }
