@@ -39,7 +39,7 @@ interface TransferConnectorProps {
   interaction?: ConnectorInteraction
 }
 
-/** Толстая связка в цветах линий: основа моста между двумя станциями и дуг кольца узла. */
+/** Толстая связка в цветах линий: основа перехода «мост». */
 export const TransferConnector = ({
   data,
   from,
