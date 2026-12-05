@@ -6,6 +6,8 @@ export interface TransferEdgeProps {
   id: string
   from: VisualStation
   to: VisualStation
+  /** SVG-путь перехода: прямая или дуга окружности (скруглённый узел) */
+  data: string
   fromColor: string
   toColor: string
   hovered: boolean

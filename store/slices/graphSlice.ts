@@ -1,4 +1,5 @@
-import { transfersService, type TransferStyle } from '@/src/lib/services/transfers.service'
+import type { TransferStyle } from '@/src/lib/services/transfers.service'
+import { persistTransferStyle } from '@/src/lib/transfers/persistTransferStyle'
 import type {
   BadgeEnd,
   Line,
@@ -42,7 +43,7 @@ export interface GraphEntities {
  *   - Локальное обновление без перезагрузки: добавить действие вида
  *     `updateStation(id, patch)` и пересобрать соответствующий индекс.
  *
- * Зависимости: нет.
+ * Зависимости: нет. Сохранение вида перехода вынесено в `persistTransferStyle`.
  * Частота изменений: низкая, данные заменяются целиком при загрузке.
  * Единственный источник данных: `loaderSlice` через `setGraph`.
  */
@@ -116,9 +117,6 @@ export const createGraphSlice: SliceCreator<GraphSlice, MetroStore> = (set) => (
         transfer.id === transferId ? { ...transfer, style } : transfer
       ),
     }))
-
-    transfersService
-      .updateStyle(transferId, style)
-      .catch((error) => console.error('Save transfer style failed:', error))
+    persistTransferStyle(transferId, style)
   },
 })

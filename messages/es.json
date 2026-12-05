@@ -394,12 +394,11 @@
     "widthLabel": "Grosor: ×{value}",
     "resetTransfer": "Restablecer grosor",
     "resetAllTransfers": "Restablecer el grosor de todos los transbordos",
-    "hubsDescription": "Si tres o más estaciones están unidas por transbordos en un nudo, el nudo puede dibujarse como un único anillo con los colores de las líneas.",
+    "hubsDescription": "Si tres o más estaciones están unidas por transbordos en un nudo, los transbordos del nudo pueden seguir un arco de circunferencia. Cada transbordo sigue siendo independiente: tiene su propio tipo y grosor y se puede pulsar.",
     "noHubs": "Aún no hay nudos de tres o más estaciones. Une al menos tres estaciones con transbordos.",
     "hubLabel": "Nudo",
     "hubPlaceholder": "Selecciona un nudo",
-    "roundedLabel": "Anillo en lugar de transbordos",
-    "hubWidthLabel": "Grosor del anillo: ×{value}",
+    "roundedLabel": "Redondear los transbordos del nudo",
     "resetHubs": "Restablecer todos los nudos"
   }
 }

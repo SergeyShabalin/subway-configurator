@@ -394,12 +394,11 @@
     "widthLabel": "Width: ×{value}",
     "resetTransfer": "Reset width",
     "resetAllTransfers": "Reset width of all transfers",
-    "hubsDescription": "When three or more stations are linked by transfers into one hub, the hub can be drawn as a single ring in the line colors.",
+    "hubsDescription": "When three or more stations are linked by transfers into one hub, the hub’s transfers can follow a circular arc. Each transfer stays separate: it has its own style and width and can be clicked.",
     "noHubs": "No hubs of three or more stations yet. Link at least three stations with transfers.",
     "hubLabel": "Hub",
     "hubPlaceholder": "Select a hub",
-    "roundedLabel": "Ring instead of transfers",
-    "hubWidthLabel": "Ring width: ×{value}",
+    "roundedLabel": "Round the hub’s transfers",
     "resetHubs": "Reset all hubs"
   }
 }

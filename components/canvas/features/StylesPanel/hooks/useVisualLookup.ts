@@ -1,4 +1,5 @@
 import { useMetroStore } from '@/store'
+import { useMemo } from 'react'
 import {
   createVisualLiner,
   createVisualNamer,
@@ -11,14 +12,20 @@ interface VisualLookup {
   linesOf: VisualLiner
 }
 
-/** Названия станций и линии по id визуала для опций выпадающих списков. */
+/**
+ * Названия станций и линии по id визуала. Объект стабилен между рендерами, пока не менялся
+ * граф: от него зависит кэш списков опций.
+ */
 export const useVisualLookup = (): VisualLookup => {
   const visualToStations = useMetroStore((state) => state.visualToStations)
   const stationsById = useMetroStore((state) => state.stationsById)
   const linesById = useMetroStore((state) => state.linesById)
 
-  return {
-    nameOf: createVisualNamer(visualToStations, stationsById),
-    linesOf: createVisualLiner(visualToStations, stationsById, linesById),
-  }
+  return useMemo(
+    () => ({
+      nameOf: createVisualNamer(visualToStations, stationsById),
+      linesOf: createVisualLiner(visualToStations, stationsById, linesById),
+    }),
+    [visualToStations, stationsById, linesById]
+  )
 }

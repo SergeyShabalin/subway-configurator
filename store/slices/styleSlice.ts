@@ -48,9 +48,9 @@ export interface StyleSlice {
   updateTransferWidth: (transferId: string, scale: number | undefined) => void
   /** Сбрасывает толщину всех переходов. */
   resetTransferWidths: () => void
-  /** Включает кольцо узла и задаёт его кривизну (0 — хорды). `undefined` убирает кольцо. */
+  /** Включает скругление переходов узла и задаёт кривизну (0 — прямые). `undefined` выключает. */
   updateHubCurvature: (hubKey: string, scale: number | undefined) => void
-  /** Убирает кольца у всех узлов. */
+  /** Выключает скругление у всех узлов. */
   resetHubs: () => void
 }
 
