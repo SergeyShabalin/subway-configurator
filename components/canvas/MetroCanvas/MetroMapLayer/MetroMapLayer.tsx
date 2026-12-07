@@ -1,5 +1,8 @@
 'use client'
 
+import { MapObjectLabels } from '@/components/canvas/MetroCanvas/MetroMapLayer/MetroObjects/MapObjectLabels'
+import { MetroObjects } from '@/components/canvas/MetroCanvas/MetroMapLayer/MetroObjects/MetroObjects'
+import { ObjectEditor } from '@/components/canvas/MetroCanvas/MetroMapLayer/MetroObjects/ObjectEditor'
 import { useTransferDrop } from '@/components/canvas/MetroCanvas/MetroMapLayer/MetroStations/TransferDrop/hooks/useTransferDrop'
 import type { TransferDraft } from '@/components/canvas/MetroCanvas/MetroMapLayer/MetroStations/TransferDrop/types'
 import { MetroTransfers } from '@/components/canvas/MetroCanvas/MetroMapLayer/MetroTransfers/MetroTransfers'
@@ -13,9 +16,6 @@ import { MetroLabels } from './MetroLabels/MetroLabels'
 import { MetroLineBadges } from './MetroLineBadges/MetroLineBadges'
 import { useLineBadgeMove } from './MetroLineBadges/hooks/useLineBadgeMove'
 import { MetroLines } from './MetroLines/MetroLines'
-import { MapObjectLabels } from './MetroObjects/MapObjectLabels'
-import { MetroObjects } from './MetroObjects/MetroObjects'
-import { ObjectEditor } from './MetroObjects/ObjectEditor'
 import { MetroStations } from './MetroStations/MetroStations'
 
 interface MetroMapLayerProps {

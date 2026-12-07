@@ -1,5 +1,6 @@
 'use client'
 
+import { CANVAS_DIMMED_COLOR } from '@/components/canvas/shared/dimmedColors'
 import { LABEL_FONT_FAMILY } from '@/components/canvas/shared/labelFont'
 import {
   formatObjectLabel,
@@ -7,6 +8,7 @@ import {
   OBJECT_LABEL_FONT_SIZE,
   OBJECT_LABEL_LINE_HEIGHT,
 } from '@/components/canvas/shared/objectLabelStyle'
+import { useRoute } from '@/components/canvas/shared/routing/useRoute'
 import { useLabelFontReady } from '@/components/canvas/shared/useLabelFontReady'
 import { useTheme } from '@/context/theme-context'
 import { getObjectCenter } from '@/src/lib/objects/objectCenter'
@@ -30,16 +32,20 @@ const centerOnAnchor = (node: Konva.Text | null) => {
 /**
  * Названия рек и парков на карте. Размер, цвет и интервал заданы видом объекта
  * (река синяя, парк зелёная) и не меняются в панели стилей.
+ * При маршруте затемняются, по настройке скрываются (кроме режима рисования).
  */
 export const MapObjectLabels = () => {
   const { theme } = useTheme()
   const objects = useMetroStore((state) => state.objects)
   const isDragEnabled = useMetroStore((state) => state.isDragEnabled)
+  const isObjectsVisible = useMetroStore((state) => state.isObjectsVisible)
+  const isDrawing = useMetroStore((state) => state.isObjectDrawing)
   const updateObject = useMetroStore((state) => state.updateObject)
+  const isRouteActive = useRoute() !== null
 
   const isFontReady = useLabelFontReady()
 
-  if (!isFontReady) return null
+  if (!isFontReady || (!isObjectsVisible && !isDrawing)) return null
 
   return (
     <>
@@ -48,7 +54,9 @@ export const MapObjectLabels = () => {
         if (!object.name || !center) return null
 
         const offset = object.labelOffset ?? { x: 0, y: 0 }
-        const color = OBJECT_LABEL_COLOR[object.kind][theme]
+        const color = isRouteActive
+          ? CANVAS_DIMMED_COLOR[theme]
+          : OBJECT_LABEL_COLOR[object.kind][theme]
 
         const interactiveProps = isDragEnabled
           ? {

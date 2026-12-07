@@ -347,7 +347,9 @@
   },
   "SettingsPanel": {
     "dragLabel": "Arrastrar objetos",
-    "dragDescription": "Permite mover estaciones, etiquetas y números de línea directamente en el mapa. Si está desactivado, solo puedes desplazar y ampliar el mapa, así que nada se mueve por accidente."
+    "dragDescription": "Permite mover estaciones, etiquetas y números de línea directamente en el mapa. Si está desactivado, solo puedes desplazar y ampliar el mapa, así que nada se mueve por accidente.",
+    "objectsLabel": "Ríos y parques",
+    "objectsDescription": "Mostrar ríos, parques y sus nombres en el mapa"
   },
   "SortableList": {
     "dragHandle": "Arrastrar para cambiar el orden"

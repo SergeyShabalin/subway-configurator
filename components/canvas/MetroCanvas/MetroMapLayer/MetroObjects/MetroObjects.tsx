@@ -1,5 +1,7 @@
 'use client'
 
+import { CANVAS_DIMMED_COLOR } from '@/components/canvas/shared/dimmedColors'
+import { useRoute } from '@/components/canvas/shared/routing/useRoute'
 import { CANVAS_PARK_COLOR, CANVAS_WATER_COLOR } from '@/components/canvas/shared/themeColors'
 import { useTheme } from '@/context/theme-context'
 import { isObjectClosed } from '@/src/lib/objects/objectSpec'
@@ -35,10 +37,21 @@ const ObjectShape = ({ object, color }: { object: MapObject; color: string }) =>
   )
 }
 
-/** Реки и парки: самый нижний слой карты, не интерактивный. */
+/**
+ * Реки и парки: самый нижний слой карты, не интерактивный.
+ * При маршруте затемняются, по настройке скрываются (кроме режима рисования).
+ */
 export const MetroObjects = () => {
   const { theme } = useTheme()
   const objects = useMetroStore((state) => state.objects)
+  const isObjectsVisible = useMetroStore((state) => state.isObjectsVisible)
+  const isDrawing = useMetroStore((state) => state.isObjectDrawing)
+  const isRouteActive = useRoute() !== null
+
+  if (!isObjectsVisible && !isDrawing) return null
+
+  const resolveColor = (kind: MapObjectKind) =>
+    isRouteActive ? CANVAS_DIMMED_COLOR[theme] : COLOR_BY_KIND[kind][theme]
 
   return (
     <>
@@ -46,7 +59,7 @@ export const MetroObjects = () => {
         objects
           .filter((object) => object.kind === kind)
           .map((object) => (
-            <ObjectShape key={object.id} object={object} color={COLOR_BY_KIND[kind][theme]} />
+            <ObjectShape key={object.id} object={object} color={resolveColor(kind)} />
           ))
       )}
     </>
