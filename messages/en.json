@@ -347,7 +347,9 @@
   },
   "SettingsPanel": {
     "dragLabel": "Drag objects",
-    "dragDescription": "Lets you move stations, labels and line badges directly on the map. When off, you can only pan and zoom the map, so nothing gets moved by accident."
+    "dragDescription": "Lets you move stations, labels and line badges directly on the map. When off, you can only pan and zoom the map, so nothing gets moved by accident.",
+    "objectsLabel": "Rivers and parks",
+    "objectsDescription": "Show rivers, parks and their labels on the map"
   },
   "SortableList": {
     "dragHandle": "Drag to reorder"
