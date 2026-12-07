@@ -1,6 +1,7 @@
 import type { Point } from '@/types/metro'
-import type { BezierSegment } from '../MetroLines/geometry/bezier'
-import { buildBezier } from '../MetroLines/geometry/buildBezier'
+import type { BezierSegment } from '../../MetroLines/geometry/bezier'
+//TODO вынести BezierSegment в shared
+import { buildBezier } from '../../MetroLines/geometry/buildBezier'
 
 export interface ObjectSegment {
   /** Индекс точки, с которой начинается сегмент */
