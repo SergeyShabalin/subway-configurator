@@ -141,7 +141,9 @@
     "currentLine": "Línea actual",
     "errorSave": "No se pudo guardar el nombre de la estación",
     "transferTimeLabel": "min",
-    "currentLines": "Líneas actuales"
+    "currentLines": "Líneas actuales",
+    "showLabel": "Mostrar etiqueta",
+    "showLabelDescription": "El nombre de la estación se muestra en el mapa"
   },
   "CreateTransferModal": {
     "title": "Crear transbordo",

@@ -3,6 +3,7 @@
 import { EditStationModal } from './EditStationModal/EditStationModal'
 import { useEditStationActions } from './hooks/useEditStationActions'
 import { useSelectedStationData } from './hooks/useSelectedStationData'
+import { useStationLabelVisibility } from './hooks/useStationLabelVisibility'
 
 interface EditStationProps {
   isOpen: boolean
@@ -13,7 +14,12 @@ interface EditStationProps {
 
 export const EditStation = ({ isOpen, stationId, onClose, reloadData }: EditStationProps) => {
   const station = useSelectedStationData(stationId)
-  const { saveName, deleteStation } = useEditStationActions(stationId, reloadData)
+  const isLabelVisible = useStationLabelVisibility(station?.fromVisualId)
+  const { saveChanges, deleteStation } = useEditStationActions(
+    stationId,
+    station?.fromVisualId,
+    reloadData
+  )
 
   if (!station) return null
 
@@ -24,7 +30,8 @@ export const EditStation = ({ isOpen, stationId, onClose, reloadData }: EditStat
       onClose={onClose}
       stationId={stationId}
       station={station}
-      onSave={saveName}
+      initialLabelVisible={isLabelVisible}
+      onSave={saveChanges}
       onDelete={deleteStation}
     />
   )

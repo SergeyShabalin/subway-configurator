@@ -142,7 +142,9 @@
     "currentLine": "Текущая ветка",
     "errorSave": "Не удалось сохранить название станции",
     "transferTimeLabel": "мин",
-    "currentLines": "Текущие ветки"
+    "currentLines": "Текущие ветки",
+    "showLabel": "Показывать подпись",
+    "showLabelDescription": "Название станции отображается на карте"
   },
   "CreateTransferModal": {
     "title": "Создать переход",

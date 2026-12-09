@@ -62,6 +62,7 @@ export const graphService = {
           },
           connections,
           displayMode: connections.length > 1 ? 'multiple' : 'single',
+          isLabelHidden: v.isLabelHidden,
         }
       }),
       segments: segments.map((s) => ({

@@ -4,6 +4,12 @@ export type DeleteScope = { type: 'all' } | { type: 'line'; stationId: string }
 
 export type LineOption = StationOnLine
 
+/** Только изменённые поля: нет поля значит оно не менялось. */
+export interface StationChanges {
+  name?: string
+  isLabelVisible?: boolean
+}
+
 export interface TransferItem {
   id: string
   otherStationName: string

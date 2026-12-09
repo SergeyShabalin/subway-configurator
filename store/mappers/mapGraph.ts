@@ -66,6 +66,7 @@ export const mapGraph = (data: GraphData): MappedGraph => {
       },
       connections: v.connections ?? [],
       displayMode: v.displayMode ?? 'single',
+      isLabelHidden: v.isLabelHidden ?? false,
     }
   }
 
