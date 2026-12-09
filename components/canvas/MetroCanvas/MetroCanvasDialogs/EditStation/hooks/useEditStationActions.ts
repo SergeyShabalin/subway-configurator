@@ -1,13 +1,22 @@
-import { stationsService } from '@/src/lib/services'
-import type { DeleteScope } from '../types'
+import { stationsService, visualsService } from '@/src/lib/services'
+import type { DeleteScope, StationChanges } from '../types'
 
 export const useEditStationActions = (
   stationId: string | null,
+  visualId: string | undefined,
   reloadData: () => Promise<void>
 ) => {
-  const saveName = async (name: string) => {
+  const saveChanges = async (changes: StationChanges) => {
     if (!stationId) return
-    await stationsService.updateName(stationId, name)
+
+    if (changes.name !== undefined) {
+      await stationsService.updateName(stationId, changes.name)
+    }
+
+    if (changes.isLabelVisible !== undefined && visualId) {
+      await visualsService.updateLabelHidden(visualId, !changes.isLabelVisible)
+    }
+
     await reloadData()
   }
 
@@ -23,5 +32,5 @@ export const useEditStationActions = (
     await reloadData()
   }
 
-  return { saveName, deleteStation }
+  return { saveChanges, deleteStation }
 }

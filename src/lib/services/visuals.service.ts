@@ -5,6 +5,7 @@ const CONTEXT = {
   updatePosition: 'VisualsService.updatePosition',
   updatePositions: 'VisualsService.updatePositions',
   updateLabelPosition: 'VisualsService.updateLabelPosition',
+  updateLabelHidden: 'VisualsService.updateLabelHidden',
 } as const
 
 interface VisualPosition {
@@ -35,6 +36,12 @@ export class VisualsService extends BaseService {
   async updateLabelPosition(visualId: string, labelX: number, labelY: number): Promise<void> {
     return this.run(CONTEXT.updateLabelPosition, () =>
       visualsRepo.update(visualId, { labelOffset: { x: labelX, y: labelY } })
+    )
+  }
+
+  async updateLabelHidden(visualId: string, isLabelHidden: boolean): Promise<void> {
+    return this.run(CONTEXT.updateLabelHidden, () =>
+      visualsRepo.update(visualId, { isLabelHidden })
     )
   }
 }

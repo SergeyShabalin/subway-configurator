@@ -24,6 +24,7 @@ export const useMetroLabels = (
 
     for (const visual of Object.values(visuals)) {
       if (!visual) continue
+      if (visual.isLabelHidden) continue
 
       const stationIds = visualToStations[visual.id] ?? []
       const firstStationId = stationIds.length > 0 ? stationIds[0] : null

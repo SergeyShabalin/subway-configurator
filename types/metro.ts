@@ -6,6 +6,7 @@ export interface Visual {
     x: number
     y: number
   }
+  isLabelHidden?: boolean
 }
 
 export interface VisualStation {
@@ -18,6 +19,7 @@ export interface VisualStation {
   }
   connections: Array<string>
   displayMode: 'single' | 'multiple'
+  isLabelHidden?: boolean
 }
 
 export interface Station {
@@ -112,6 +114,7 @@ export interface GraphVisual {
   }
   connections: Array<string>
   displayMode: 'single' | 'multiple'
+  isLabelHidden?: boolean
 }
 
 export interface GraphSegment {

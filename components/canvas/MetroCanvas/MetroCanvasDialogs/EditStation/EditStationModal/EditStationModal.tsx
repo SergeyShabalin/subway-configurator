@@ -4,9 +4,10 @@ import { CreateTransferModal } from '@/components/canvas/MetroCanvas/MetroCanvas
 import { StationIcon } from '@/components/ui/Icons/StationIcon/StationIcon'
 import { Modal } from '@/components/ui/Modal/Modal'
 import { useTranslations } from 'next-intl'
-import type { DeleteScope, EditStationData } from '../types'
+import type { DeleteScope, EditStationData, StationChanges } from '../types'
 import { StationActions } from './components/StationActions'
 import { StationInfoSection } from './components/StationInfoSection'
+import { StationLabelSection } from './components/StationLabelSection'
 import { StationTransfersSection } from './components/StationTransfersSection'
 import { DeleteFromLineModal } from './DeleteFromLineModal/DeleteFromLineModal'
 import styles from './EditStationModal.module.css'
@@ -20,7 +21,8 @@ interface EditStationModalProps {
   onClose: () => void
   stationId: string | null
   station: EditStationData
-  onSave: (name: string) => Promise<void>
+  initialLabelVisible: boolean
+  onSave: (changes: StationChanges) => Promise<void>
   onDelete: (scope: DeleteScope) => Promise<void>
 }
 
@@ -29,6 +31,7 @@ export const EditStationModal = ({
   onClose,
   stationId,
   station,
+  initialLabelVisible,
   onSave,
   onDelete,
 }: EditStationModalProps) => {
@@ -36,6 +39,7 @@ export const EditStationModal = ({
 
   const { state, actions } = useEditStationModal({
     station,
+    initialLabelVisible,
     onClose,
     onSave,
     onDelete,
@@ -61,6 +65,12 @@ export const EditStationModal = ({
             transfers={station.transfers}
             canCreate={Boolean(station.fromVisualId)}
             onCreate={actions.openTransferModal}
+          />
+
+          <StationLabelSection
+            isVisible={state.isLabelVisible}
+            onVisibleChange={actions.handleLabelVisibilityChange}
+            disabled={state.isLoading || !station.fromVisualId}
           />
 
           <StationActions

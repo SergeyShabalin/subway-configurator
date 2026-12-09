@@ -65,6 +65,7 @@ interface VisualRecord {
   x: number
   y: number
   labelOffset?: { x: number; y: number }
+  isLabelHidden?: boolean
 }
 
 const buildLines = (lines: Array<LineRecord>) =>
@@ -120,6 +121,8 @@ const buildVisualStations = (visuals: Array<VisualRecord>, links: Array<LinkReco
       },
       connections,
       displayMode: connections.length > 1 ? 'multiple' : 'single',
+      // Пишется только для скрытых подписей: нет поля значит подпись показывается
+      ...(visual.isLabelHidden ? { isLabelHidden: true } : {}),
     }
     return acc
   }, {})

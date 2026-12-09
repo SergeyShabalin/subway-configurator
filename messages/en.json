@@ -141,7 +141,9 @@
     "currentLine": "Current line",
     "errorSave": "Failed to save station name",
     "transferTimeLabel": "min",
-    "currentLines": "Current lines"
+    "currentLines": "Current lines",
+    "showLabel": "Show label",
+    "showLabelDescription": "The station name is displayed on the map"
   },
   "CreateTransferModal": {
     "title": "Create transfer",

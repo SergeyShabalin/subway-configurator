@@ -1,12 +1,13 @@
 import { useAsyncAction } from '@/components/canvas/shared/useAsyncAction'
 import type { ChangeEvent } from 'react'
 import { useState } from 'react'
-import type { DeleteScope, EditStationData } from '../../types'
+import type { DeleteScope, EditStationData, StationChanges } from '../../types'
 
 interface UseEditStationModalParams {
   station: EditStationData
+  initialLabelVisible: boolean
   onClose: () => void
-  onSave: (name: string) => Promise<void>
+  onSave: (changes: StationChanges) => Promise<void>
   onDelete: (scope: DeleteScope) => Promise<void>
   onSaveError: (error: unknown) => void
   onDeleteError: (error: unknown) => void
@@ -15,6 +16,7 @@ interface UseEditStationModalParams {
 
 export const useEditStationModal = ({
   station,
+  initialLabelVisible,
   onClose,
   onSave,
   onDelete,
@@ -25,6 +27,7 @@ export const useEditStationModal = ({
   const { stationName: initialName, lineOptions } = station
 
   const [stationName, setStationName] = useState(initialName)
+  const [isLabelVisible, setIsLabelVisible] = useState(initialLabelVisible)
   const [isTransferModalOpen, setIsTransferModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
 
@@ -34,18 +37,28 @@ export const useEditStationModal = ({
   // Один общий флаг, как раньше: пока идёт сохранение или удаление, всё заблокировано
   const isLoading = saveAction.isLoading || deleteAction.isLoading
 
-  const isSaveDisabled = isLoading || !stationName.trim() || stationName === initialName
+  const isNameChanged = stationName !== initialName
+  const isLabelChanged = isLabelVisible !== initialLabelVisible
+
+  const isSaveDisabled = isLoading || !stationName.trim() || (!isNameChanged && !isLabelChanged)
 
   const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setStationName(e.target.value)
   }
 
+  const handleLabelVisibilityChange = (checked: boolean) => {
+    setIsLabelVisible(checked)
+  }
+
   const handleSave = async () => {
-    if (!stationName.trim()) return
-    if (stationName === initialName) return
+    if (isSaveDisabled) return
+
+    const changes: StationChanges = {}
+    if (isNameChanged) changes.name = stationName.trim()
+    if (isLabelChanged) changes.isLabelVisible = isLabelVisible
 
     await saveAction.run(async () => {
-      await onSave(stationName.trim())
+      await onSave(changes)
       onClose()
     })
   }
@@ -82,9 +95,17 @@ export const useEditStationModal = ({
   }
 
   return {
-    state: { stationName, isLoading, isSaveDisabled, isTransferModalOpen, isDeleteModalOpen },
+    state: {
+      stationName,
+      isLabelVisible,
+      isLoading,
+      isSaveDisabled,
+      isTransferModalOpen,
+      isDeleteModalOpen,
+    },
     actions: {
       handleNameChange,
+      handleLabelVisibilityChange,
       handleSave,
       handleDelete,
       runDelete,

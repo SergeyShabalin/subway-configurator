@@ -53,6 +53,7 @@ interface VisualStationInput {
   y: number
   labelOffset?: { x: number; y: number }
   connections: Array<string>
+  isLabelHidden?: boolean
 }
 
 interface SegmentInput {
@@ -114,6 +115,7 @@ interface VisualRecord {
   y: number
   labelOffset: { x: number; y: number }
   is_transfer: number
+  isLabelHidden?: boolean
 }
 
 interface SegmentRecord {
@@ -274,6 +276,8 @@ const buildVisualRecords = (visuals: Record<string, VisualStationInput>): Array<
       y: v.labelOffset?.y ?? -60,
     },
     is_transfer: v.connections.length > 1 ? 1 : 0,
+    // Нет поля в файле: подпись показывается, в БД флаг не пишется
+    ...(v.isLabelHidden === true ? { isLabelHidden: true } : {}),
   }))
 
 const buildLinkRecords = (
