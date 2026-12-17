@@ -11,7 +11,13 @@
     "hintNoLinesTitleTouch": "Начните с новой ветки",
     "hintNoLinesTextTouch": "Удерживайте палец на экране, чтобы добавить ветку и станции для неё",
     "hintNoStationsTitleTouch": "Добавьте станции на ветке",
-    "hintNoStationsTextTouch": "Удерживайте палец на экране, чтобы поставить станцию на ветке"
+    "hintNoStationsTextTouch": "Удерживайте палец на экране, чтобы поставить станцию на ветке",
+    "hintPresetsOr": "или загрузите готовую карту",
+    "presetsLabel": "Готовая карта",
+    "presetsPlaceholder": "Выберите карту",
+    "presetsLoad": "Загрузить карту",
+    "presetsLoading": "Загрузка...",
+    "presetsError": "Не удалось загрузить карту"
   },
   "CreateElementModal": {
     "title": "Добавить элемент",

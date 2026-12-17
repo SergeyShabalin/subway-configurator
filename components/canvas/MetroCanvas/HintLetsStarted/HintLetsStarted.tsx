@@ -4,6 +4,7 @@ import { MouseRightClickIcon, TouchIcon } from '@/components/ui/Icons'
 import { useMediaQuery } from '@/components/ui/Sidebar/hooks/useMediaQuery'
 import { useTranslations } from 'next-intl'
 import styles from './HintLetsStarted.module.css'
+import { PresetPicker } from './PresetPicker/PresetPicker'
 
 const MOBILE_MEDIA_QUERY = '(max-width: 499px)'
 const TOUCH_MEDIA_QUERY = '(pointer: coarse)'
@@ -42,6 +43,8 @@ export const HintLetsStarted = ({ hasLines }: HintLetsStartedProps) => {
 
       <div className={styles.title}>{t(keys.title)}</div>
       <div className={styles.text}>{t(keys.text)}</div>
+
+      {!hasLines && <PresetPicker />}
     </div>
   )
 }
