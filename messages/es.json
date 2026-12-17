@@ -11,7 +11,13 @@
     "hintNoLinesTitleTouch": "Empieza con una nueva línea",
     "hintNoLinesTextTouch": "Mantén pulsado el dedo en la pantalla para añadir una nueva línea y sus estaciones",
     "hintNoStationsTitleTouch": "Añade estaciones a la línea",
-    "hintNoStationsTextTouch": "Mantén pulsado el dedo en la pantalla para colocar una estación en la línea"
+    "hintNoStationsTextTouch": "Mantén pulsado el dedo en la pantalla para colocar una estación en la línea",
+    "hintPresetsOr": "o carga un mapa ya hecho",
+    "presetsLabel": "Mapa ya hecho",
+    "presetsPlaceholder": "Selecciona un mapa",
+    "presetsLoad": "Cargar mapa",
+    "presetsLoading": "Cargando...",
+    "presetsError": "No se pudo cargar el mapa"
   },
   "CreateElementModal": {
     "title": "Añadir elemento",

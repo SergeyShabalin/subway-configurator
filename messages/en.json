@@ -11,7 +11,13 @@
     "hintNoLinesTitleTouch": "Start with a new line",
     "hintNoLinesTextTouch": "Press and hold on the screen to add a new line and its stations",
     "hintNoStationsTitleTouch": "Add stations to the line",
-    "hintNoStationsTextTouch": "Press and hold on the screen to place a station on the line"
+    "hintNoStationsTextTouch": "Press and hold on the screen to place a station on the line",
+    "hintPresetsOr": "or load a ready-made map",
+    "presetsLabel": "Ready-made map",
+    "presetsPlaceholder": "Select a map",
+    "presetsLoad": "Load map",
+    "presetsLoading": "Loading...",
+    "presetsError": "Failed to load the map"
   },
   "CreateElementModal": {
     "title": "Add element",
