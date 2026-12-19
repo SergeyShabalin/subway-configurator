@@ -35,5 +35,7 @@ export interface StationCircleProps {
   isDimmed?: boolean
   /** Заданный стиль для веток и типа этой станции. Сравнивается по ссылке: стор не пересоздаёт неизменённые стили. */
   stationStyle?: StationStyle
+  /** Поворот капсулы в градусах (нужен только при `isCapsule`) */
+  capsuleRotation?: number
   handlers: StationHandlers
 }

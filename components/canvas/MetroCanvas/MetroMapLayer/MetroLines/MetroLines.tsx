@@ -10,6 +10,7 @@ import { useMetroStore } from '@/store'
 import type { LineType } from '@/types/metro'
 import { memo, useMemo } from 'react'
 import { buildSegments, type Segment } from './helpers/buildSegments'
+import { useCapsuleOffsets } from './hooks/useCapsuleOffsets'
 import { useLineDrag } from './hooks/useLineDrag'
 import { useMetroLines } from './hooks/useMetroLines'
 import { SegmentPath } from './SegmentPath/SegmentPath'
@@ -29,7 +30,7 @@ const byType = (a: SegmentItem, b: SegmentItem) =>
 
 /**
  * Построение геометрии дорогое, поэтому useMemo здесь оправдан.
- * Кривизна меняет геометрию и входит в зависимости, толщина — нет.
+ * Кривизна и сдвиги капсул меняют геометрию и входят в зависимости, толщина — нет.
  */
 const useSegmentItems = (
   visuals: MetroLinesProps['visuals'],
@@ -37,6 +38,7 @@ const useSegmentItems = (
 ): Array<SegmentItem> => {
   const { lineData } = useMetroLines()
   const lineCurvature = useMetroStore((state) => state.styles.lineCurvature)
+  const capsuleOffsets = useCapsuleOffsets(visuals)
 
   return useMemo(() => {
     const items: Array<SegmentItem> = []
@@ -48,7 +50,8 @@ const useSegmentItems = (
         line.isCircular,
         visuals,
         line.circle,
-        resolveLineCurvature(lineCurvature, line.id)
+        resolveLineCurvature(lineCurvature, line.id),
+        capsuleOffsets[line.id]
       )
       for (const segment of segments) {
         items.push({
@@ -71,7 +74,7 @@ const useSegmentItems = (
     }
 
     return items
-  }, [lineData, visuals, routeKeys, lineCurvature])
+  }, [lineData, visuals, routeKeys, lineCurvature, capsuleOffsets])
 }
 
 export const MetroLines = memo(({ visuals, lineRef, onSegmentClick }: MetroLinesProps) => {

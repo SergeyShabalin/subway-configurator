@@ -174,6 +174,8 @@ export interface StationStyle {
   strokeScale?: number
   /** Квадратные маркеры вместо круглых */
   isSquare?: boolean
+  /** Одноимённая станция: капсула с цветными точками вместо градиентного круга. Только для multiLine. */
+  isCapsule?: boolean
 }
 
 /** Стили станций одной ветки по типам станций. */

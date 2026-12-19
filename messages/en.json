@@ -345,6 +345,7 @@
     "stationSizeLabel": "Size: ×{value}",
     "stationStrokeLabel": "Outline: ×{value}",
     "stationSquareLabel": "Square stations",
+    "stationCapsuleLabel": "Capsule instead of circle",
     "stationsDescription": "Pick a branch and station type, then set size, outline and shape.",
     "stationKindLabel": "Station type",
     "stationKindRegular": "Regular",

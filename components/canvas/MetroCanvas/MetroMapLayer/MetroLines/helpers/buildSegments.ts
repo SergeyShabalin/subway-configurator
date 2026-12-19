@@ -22,7 +22,8 @@ const MAX_ARC = Math.PI / 2
 const collectPoints = (
   visualIds: Array<string>,
   isCircular: boolean,
-  visuals: MetroLinesProps['visuals']
+  visuals: MetroLinesProps['visuals'],
+  offsets?: Record<string, Point>
 ): Array<PointWithId> => {
   const orderedIds = [...visualIds]
   if (isCircular && orderedIds.length > 0) orderedIds.push(orderedIds[0])
@@ -31,7 +32,12 @@ const collectPoints = (
   for (const visualId of orderedIds) {
     const visual = visuals[visualId]
     if (!visual) continue
-    points.push({ id: visualId, x: visual.x, y: visual.y })
+    const shift = offsets?.[visualId]
+    points.push({
+      id: visualId,
+      x: visual.x + (shift?.x ?? 0),
+      y: visual.y + (shift?.y ?? 0),
+    })
   }
   return points
 }
@@ -75,6 +81,8 @@ const buildArcPath = (circle: LineCircle, p1: Point, p2: Point): Array<BezierSeg
  * @param circle
  * @param curvature множитель натяжения относительно DEFAULT_TENSION: 0 даёт прямые углы,
  * 1 — вид по умолчанию. Для линий-окружностей (`circle`) не применяется.
+ * @param offsets сдвиг точки прохождения линии через узел по id визуала (капсулы одноимённых
+ * станций). Для линий-окружностей не применяется.
  */
 export const buildSegments = (
   lineId: string,
@@ -82,9 +90,10 @@ export const buildSegments = (
   isCircular: boolean,
   visuals: MetroLinesProps['visuals'],
   circle?: LineCircle,
-  curvature = 1
+  curvature = 1,
+  offsets?: Record<string, Point>
 ): Array<Segment> => {
-  const points = collectPoints(visualIds, isCircular, visuals)
+  const points = collectPoints(visualIds, isCircular, visuals, circle ? undefined : offsets)
   if (points.length < 2) return []
 
   const tension = DEFAULT_TENSION * curvature
