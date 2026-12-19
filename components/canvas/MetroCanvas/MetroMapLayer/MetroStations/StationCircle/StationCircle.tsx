@@ -8,6 +8,7 @@ import { areStationCirclePropsEqual } from './helpers/areStationCirclePropsEqual
 import { useStationCircleStyle } from './hooks/useStationCircleStyle'
 import { useStationHitArea } from './hooks/useStationHitArea'
 import { useStationInteraction } from './hooks/useStationInteraction'
+import { StationCapsule } from './StationCapsule'
 
 export const StationCircle = memo(
   ({
@@ -16,6 +17,7 @@ export const StationCircle = memo(
     stationId,
     isDimmed = false,
     stationStyle,
+    capsuleRotation = 0,
     handlers,
   }: StationCircleProps) => {
     const style = resolveStationStyle(stationStyle)
@@ -35,6 +37,22 @@ export const StationCircle = memo(
     const hitFunc = useStationHitArea(style.isSquare)
 
     if (!visual) return null
+
+    // Капсула только для одноимённых станций с несколькими цветами
+    if (style.isCapsule && appearance.isMultiLine && (appearance.colors?.length ?? 0) >= 2) {
+      return (
+        <StationCapsule
+          x={visual.x ?? 0}
+          y={visual.y ?? 0}
+          rotation={capsuleRotation}
+          appearance={appearance}
+          isDimmed={isDimmed}
+          style={style}
+          shadowProps={shadowProps}
+          interactiveProps={interactiveProps}
+        />
+      )
+    }
 
     const shapeProps = {
       x: visual.x ?? 0,

@@ -345,6 +345,7 @@
     "stationSizeLabel": "Tamaño: ×{value}",
     "stationStrokeLabel": "Contorno: ×{value}",
     "stationSquareLabel": "Estaciones cuadradas",
+    "stationCapsuleLabel": "Cápsula en lugar de círculo",
     "stationsDescription": "Elige una línea y un tipo de estación y ajusta tamaño, contorno y forma.",
     "stationKindLabel": "Tipo de estación",
     "stationKindRegular": "Normales",

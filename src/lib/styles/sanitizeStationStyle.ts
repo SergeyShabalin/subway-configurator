@@ -20,6 +20,7 @@ const sanitizeStationStyle = (raw: unknown): StationStyle | undefined => {
     style.strokeScale = clampLineValue(STATION_STROKE_SPEC, raw.strokeScale)
   }
   if (typeof raw.isSquare === 'boolean') style.isSquare = raw.isSquare
+  if (typeof raw.isCapsule === 'boolean') style.isCapsule = raw.isCapsule
 
   return Object.keys(style).length ? style : undefined
 }

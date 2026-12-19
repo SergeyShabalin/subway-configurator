@@ -51,3 +51,9 @@ export const CANVAS_LABEL_FONT_STYLE = {
   [THEME_VALUE.DARK]: 'normal',
   [THEME_VALUE.LIGHT]: 'bold',
 } as const
+
+/** Обводка капсулы одноимённой станции */
+export const CANVAS_CAPSULE_OUTLINE = {
+  [THEME_VALUE.DARK]: '#ffffff',
+  [THEME_VALUE.LIGHT]: '#000000',
+} as const

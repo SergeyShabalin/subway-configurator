@@ -18,5 +18,6 @@ export const areStationCirclePropsEqual = (prev: StationCircleProps, next: Stati
   prev.stationId === next.stationId &&
   prev.isDimmed === next.isDimmed &&
   prev.stationStyle === next.stationStyle &&
+  prev.capsuleRotation === next.capsuleRotation &&
   prev.handlers === next.handlers &&
   appearanceEqual(prev.appearance, next.appearance)

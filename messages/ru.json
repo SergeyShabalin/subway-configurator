@@ -346,6 +346,7 @@
     "stationSizeLabel": "Размер: ×{value}",
     "stationStrokeLabel": "Обводка: ×{value}",
     "stationSquareLabel": "Квадратные станции",
+    "stationCapsuleLabel": "Капсула вместо круга",
     "stationsDescription": "Выберите ветку и тип станции, затем задайте размер, обводку и форму.",
     "stationKindLabel": "Тип станции",
     "stationKindRegular": "Обычные",

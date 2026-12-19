@@ -40,10 +40,11 @@ export const StationStyleTab = () => {
     label: t(KIND_LABEL_KEY[value]),
   }))
 
-  const { sizeScale, strokeScale, isSquare } = resolveStationStyle(
+  const { sizeScale, strokeScale, isSquare, isCapsule } = resolveStationStyle(
     getLineStationStyle(stations, lineId, kind)
   )
   const isCustom = stations?.[lineId] !== undefined
+  const isMultiLine = kind === 'multiLine'
 
   return (
     <>
@@ -83,13 +84,26 @@ export const StationStyleTab = () => {
             onChange={(value) => update(lineId, kind, { strokeScale: value })}
           />
 
-          <div className={styles.field}>
-            <Switch
-              label={t('stationSquareLabel')}
-              checked={isSquare}
-              onCheckedChange={(checked) => update(lineId, kind, { isSquare: checked })}
-            />
-          </div>
+          {isMultiLine && (
+            <div className={styles.field}>
+              <Switch
+                label={t('stationCapsuleLabel')}
+                checked={isCapsule}
+                onCheckedChange={(checked) => update(lineId, kind, { isCapsule: checked })}
+              />
+            </div>
+          )}
+
+          {/* У капсулы своя форма, квадрат для неё не применяется */}
+          {!(isMultiLine && isCapsule) && (
+            <div className={styles.field}>
+              <Switch
+                label={t('stationSquareLabel')}
+                checked={isSquare}
+                onCheckedChange={(checked) => update(lineId, kind, { isSquare: checked })}
+              />
+            </div>
+          )}
 
           <Button variant="soft" onClick={() => resetLine(lineId)} disabled={!isCustom}>
             {t('resetStationLine')}

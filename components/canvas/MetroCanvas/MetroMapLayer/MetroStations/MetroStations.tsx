@@ -7,6 +7,7 @@ import { useMetroStore } from '@/store'
 import type Konva from 'konva'
 import { useCallback, useMemo } from 'react'
 import { useMetroDrag, useMetroPosition, useMetroStations } from './hooks'
+import { getCapsuleRotation } from './StationCircle/helpers/getCapsuleRotation'
 import { getStationKind } from './StationCircle/helpers/getStationKind'
 import { StationCircle } from './StationCircle/StationCircle'
 import type { MetroStationsProps, StationHandlers } from './types'
@@ -18,6 +19,7 @@ export const MetroStations = ({
   transferDrop,
 }: MetroStationsProps) => {
   const visuals = useMetroStore((state) => state.visuals)
+  const lines = useMetroStore((state) => state.lines)
   const visualToStations = useMetroStore((state) => state.visualToStations)
   const stationStyles = useMetroStore((state) => state.styles.stations)
   const route = useRoute()
@@ -79,6 +81,18 @@ export const MetroStations = ({
         const stationId = stationIds[0]
         if (!stationId) return null
 
+        const stationStyle = findStationStyle(
+          stationStyles,
+          appearance.lineIds,
+          getStationKind(appearance)
+        )
+
+        // Направление линий считаем только для капсул
+        const capsuleRotation =
+          stationStyle?.isCapsule && appearance.isMultiLine
+            ? getCapsuleRotation(visual.id, lines, visuals)
+            : 0
+
         return (
           <StationCircle
             key={visual.id}
@@ -86,11 +100,8 @@ export const MetroStations = ({
             appearance={appearance}
             stationId={stationId}
             isDimmed={routeVisualIds ? !routeVisualIds.has(visual.id) : false}
-            stationStyle={findStationStyle(
-              stationStyles,
-              appearance.lineIds,
-              getStationKind(appearance)
-            )}
+            stationStyle={stationStyle}
+            capsuleRotation={capsuleRotation}
             handlers={handlers}
           />
         )

@@ -11,12 +11,14 @@ export interface ResolvedStationStyle {
   sizeScale: number
   strokeScale: number
   isSquare: boolean
+  isCapsule: boolean
 }
 
 export const resolveStationStyle = (style: StationStyle | undefined): ResolvedStationStyle => ({
   sizeScale: style?.sizeScale ?? STATION_SIZE_SPEC.fallback,
   strokeScale: style?.strokeScale ?? STATION_STROKE_SPEC.fallback,
   isSquare: style?.isSquare ?? false,
+  isCapsule: style?.isCapsule ?? false,
 })
 
 /** Заданный стиль станций ветки для типа станции; `undefined` — значения по умолчанию. */
