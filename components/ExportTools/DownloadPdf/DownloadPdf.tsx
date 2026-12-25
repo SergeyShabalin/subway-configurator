@@ -1,6 +1,8 @@
 'use client'
 
 import { Button } from '@/components/ui/Button/Button'
+import { authClient } from '@/src/lib/auth/auth-client'
+import { useMetroStore } from '@/store'
 import { useTranslations } from 'next-intl'
 import styles from '../DownloadJson/DownloadJson.module.css'
 import { useDownloadPdf } from './hooks/useDownloadPdf'
@@ -24,6 +26,8 @@ const STATUS_CLASS: Record<ExportStatusType, string | undefined> = {
 
 export const DownloadPdf = () => {
   const t = useTranslations('DownloadPdf')
+  const { data: session, isPending } = authClient.useSession()
+  const setAuthModalOpen = useMetroStore((state) => state.setAuthModalOpen)
   const { status, isLoading, download } = useDownloadPdf()
 
   const getErrorMessage = (error: unknown): string => {
@@ -37,10 +41,30 @@ export const DownloadPdf = () => {
     ? t(messageKey, { message: status.type === 'error' ? getErrorMessage(status.error) : '' })
     : null
 
+  const getButtonText = (): string => {
+    if (isLoading) return t('button.loading')
+    if (!isPending && !session) return t('button.signIn')
+    return t('button.idle')
+  }
+
+  const handleClick = () => {
+    if (!session) {
+      setAuthModalOpen(true)
+      return
+    }
+
+    void download()
+  }
+
   return (
     <>
-      <Button variant="outlineColored" color="warning" onClick={download} loading={isLoading}>
-        {isLoading ? t('button.loading') : t('button.idle')}
+      <Button
+        variant="outlineColored"
+        color="warning"
+        onClick={handleClick}
+        loading={isLoading || isPending}
+      >
+        {getButtonText()}
       </Button>
 
       {statusText && (

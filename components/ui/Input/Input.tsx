@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, ReactNode, RefObject } from 'react'
 import { useId } from 'react'
 import styles from './Input.module.css'
 
-type InputType = 'text' | 'color' | 'file' | 'checkbox'
+type InputType = 'text' | 'email' | 'password' | 'color' | 'file' | 'checkbox'
 
 interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   type?: InputType
@@ -13,6 +13,8 @@ interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>
 
 const INPUT_CLASSES: Record<InputType, string> = {
   text: styles.input,
+  email: styles.input,
+  password: styles.input,
   color: styles.colorInput,
   file: styles.fileInput,
   checkbox: styles.checkbox,

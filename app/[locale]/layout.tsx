@@ -2,9 +2,12 @@ import type { Metadata } from 'next'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
 import { AnalyticsTracker } from '@/components/analytics/AnalyticsTracker'
 import { ConsentBanner } from '@/components/analytics/ConsentBanner/ConsentBanner'
+import { AccountLink } from '@/components/auth/AccountLink/AccountLink'
+import { AuthModal } from '@/components/auth/AuthModal/AuthModal'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher/LanguageSwitcher'
 import { routing } from '@/i18n/routing'
 import { MetroStoreProvider } from '@/providers/MetroStoreProvider'
@@ -46,7 +49,11 @@ export default async function LocaleLayout({
     <NextIntlClientProvider messages={messages}>
       <MetroStoreProvider>
         <LanguageSwitcher />
+        <AccountLink />
         {children}
+        <Suspense>
+          <AuthModal />
+        </Suspense>
         <ConsentBanner />
         <AnalyticsTracker />
       </MetroStoreProvider>
