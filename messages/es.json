@@ -113,7 +113,8 @@
     "legendTitle": "Líneas",
     "button": {
       "idle": "Descargar PDF",
-      "loading": "Preparando..."
+      "loading": "Preparando...",
+      "signIn": "Inicia sesión para descargar el PDF"
     },
     "status": {
       "rendering": "Renderizando el esquema...",
@@ -294,7 +295,9 @@
     "tools": "Herramientas",
     "objects": "Objetos"
   },
-  "Sidebar": { "close": "Cerrar panel" },
+  "Sidebar": {
+    "close": "Cerrar panel"
+  },
   "Dropdown": {
     "searchPlaceholder": "Buscar...",
     "noResults": "No se encontró nada"
@@ -411,5 +414,34 @@
     "hubPlaceholder": "Selecciona un nudo",
     "roundedLabel": "Redondear los transbordos del nudo",
     "resetHubs": "Restablecer todos los nudos"
+  },
+  "Auth": {
+    "signIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "signOut": "Cerrar sesión",
+    "name": "Nombre",
+    "email": "Correo",
+    "password": "Contraseña",
+    "haveAccount": "¿Ya tienes cuenta? Inicia sesión",
+    "noAccount": "¿No tienes cuenta? Regístrate",
+    "toMap": "Volver al mapa",
+    "errors": {
+      "invalidCredentials": "Correo o contraseña incorrectos",
+      "userExists": "Este correo ya está registrado",
+      "unknown": "Algo salió mal. Inténtalo de nuevo",
+      "invalidCode": "Código incorrecto",
+      "codeExpired": "El código ha caducado. Pide uno nuevo",
+      "tooManyRequests": "Demasiados intentos. Inténtalo más tarde",
+      "google": "No se pudo entrar con Google. Prueba con un código"
+    },
+    "google": "Continuar con Google",
+    "withCode": "Entrar con un código por correo",
+    "withPassword": "Entrar con contraseña",
+    "codeTitle": "Entrar con código",
+    "sendCode": "Enviar código",
+    "code": "Código",
+    "codeSent": "Enviamos un código a {email}",
+    "resendCode": "Enviar de nuevo",
+    "changeEmail": "Cambiar correo"
   }
 }

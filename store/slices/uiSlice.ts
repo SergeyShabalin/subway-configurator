@@ -6,12 +6,14 @@ export type MetroMode = 'view' | 'edit' | 'route'
  * Слайс интерфейса: временное состояние взаимодействия с картой.
  *
  * Назначение:
- *   Хранение режима работы, выбранной станции и признака перетаскивания.
+ *   Хранение режима работы, выбранной станции, признака перетаскивания
+ *   и открытости окна авторизации.
  *
  * Хранить здесь:
  *   - всё, что относится к текущему сеансу и сбрасывается при перезагрузке страницы
  *   - режим (`mode`), выбор (`selectedStationId`), флаги состояния (`isDragging`)
  *   - линию, выбранную для переноса за сегмент (`movableLineId`)
+ *   - открытость окна авторизации (`isAuthModalOpen`): его открывают разные компоненты
  *
  * Не хранить здесь:
  *   - данные, которые должны пережить перезагрузку: `graphSlice` и `layoutSlice` через БД
@@ -32,10 +34,12 @@ export interface UiSlice {
   mode: MetroMode
   /** Линия, которую можно переносить за сегмент. null: режим переноса выключен. */
   movableLineId: string | null
+  isAuthModalOpen: boolean
   setSelectedStation: (id: string | null) => void
   setMode: (mode: MetroMode) => void
   setDragging: (isDragging: boolean) => void
   setMovableLineId: (lineId: string | null) => void
+  setAuthModalOpen: (isAuthModalOpen: boolean) => void
 }
 
 export const createUiSlice: SliceCreator<UiSlice> = (set) => ({
@@ -43,9 +47,11 @@ export const createUiSlice: SliceCreator<UiSlice> = (set) => ({
   isDragging: false,
   mode: 'view',
   movableLineId: null,
+  isAuthModalOpen: false,
 
   setSelectedStation: (id) => set({ selectedStationId: id }),
   setMode: (mode) => set({ mode }),
   setDragging: (isDragging) => set({ isDragging }),
   setMovableLineId: (lineId) => set({ movableLineId: lineId }),
+  setAuthModalOpen: (isAuthModalOpen) => set({ isAuthModalOpen }),
 })

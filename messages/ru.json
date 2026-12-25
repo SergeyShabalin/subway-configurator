@@ -114,7 +114,8 @@
     "legendTitle": "Линии",
     "button": {
       "idle": "Скачать PDF",
-      "loading": "Подготовка..."
+      "loading": "Подготовка...",
+      "signIn": "Войдите, чтобы скачать PDF"
     },
     "status": {
       "rendering": "Отрисовка схемы...",
@@ -295,7 +296,9 @@
     "tools": "Инструменты",
     "objects": "Объекты"
   },
-  "Sidebar": { "close": "Закрыть панель" },
+  "Sidebar": {
+    "close": "Закрыть панель"
+  },
   "Dropdown": {
     "searchPlaceholder": "Поиск...",
     "noResults": "Ничего не найдено"
@@ -412,5 +415,34 @@
     "hubPlaceholder": "Выберите узел",
     "roundedLabel": "Скруглить переходы узла",
     "resetHubs": "Сбросить все узлы"
+  },
+  "Auth": {
+    "signIn": "Войти",
+    "signUp": "Зарегистрироваться",
+    "signOut": "Выйти",
+    "name": "Имя",
+    "email": "Email",
+    "password": "Пароль",
+    "haveAccount": "Уже есть аккаунт? Войти",
+    "noAccount": "Нет аккаунта? Зарегистрироваться",
+    "toMap": "Вернуться к карте",
+    "errors": {
+      "invalidCredentials": "Неверный email или пароль",
+      "userExists": "Этот email уже зарегистрирован",
+      "unknown": "Что-то пошло не так. Попробуйте ещё раз",
+      "invalidCode": "Неверный код",
+      "codeExpired": "Срок действия кода истёк. Запросите новый",
+      "tooManyRequests": "Слишком много попыток. Попробуйте позже",
+      "google": "Не удалось войти через Google. Попробуйте вход по коду"
+    },
+    "google": "Войти через Google",
+    "withCode": "Войти по коду из письма",
+    "withPassword": "Войти по паролю",
+    "codeTitle": "Вход по коду",
+    "sendCode": "Отправить код",
+    "code": "Код",
+    "codeSent": "Мы отправили код на {email}",
+    "resendCode": "Отправить ещё раз",
+    "changeEmail": "Изменить email"
   }
 }

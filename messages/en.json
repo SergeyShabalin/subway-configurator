@@ -113,7 +113,8 @@
     "legendTitle": "Lines",
     "button": {
       "idle": "Download PDF",
-      "loading": "Preparing..."
+      "loading": "Preparing...",
+      "signIn": "Sign in to download PDF"
     },
     "status": {
       "rendering": "Rendering the map...",
@@ -294,7 +295,9 @@
     "tools": "Tools",
     "objects": "Objects"
   },
-  "Sidebar": { "close": "Close panel" },
+  "Sidebar": {
+    "close": "Close panel"
+  },
   "Dropdown": {
     "searchPlaceholder": "Search...",
     "noResults": "Nothing found"
@@ -411,5 +414,34 @@
     "hubPlaceholder": "Select a hub",
     "roundedLabel": "Round the hub’s transfers",
     "resetHubs": "Reset all hubs"
+  },
+  "Auth": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signOut": "Sign out",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "haveAccount": "Already have an account? Sign in",
+    "noAccount": "No account? Sign up",
+    "toMap": "Back to the map",
+    "errors": {
+      "invalidCredentials": "Wrong email or password",
+      "userExists": "This email is already registered",
+      "unknown": "Something went wrong. Try again",
+      "invalidCode": "Wrong code",
+      "codeExpired": "The code has expired. Request a new one",
+      "tooManyRequests": "Too many attempts. Try again later",
+      "google": "Could not sign in with Google. Try an email code"
+    },
+    "google": "Continue with Google",
+    "withCode": "Sign in with an email code",
+    "withPassword": "Sign in with a password",
+    "codeTitle": "Sign in with a code",
+    "sendCode": "Send code",
+    "code": "Code",
+    "codeSent": "We sent a code to {email}",
+    "resendCode": "Send again",
+    "changeEmail": "Change email"
   }
 }
